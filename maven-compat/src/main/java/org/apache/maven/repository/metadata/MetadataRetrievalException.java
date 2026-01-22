@@ -23,7 +23,7 @@ package org.apache.maven.repository.metadata;
  * Error while retrieving repository metadata from the repository.
  *
  * @author Jason van Zyl
- * @version $Id: MetadataRetrievalException.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 public class MetadataRetrievalException
     extends Exception

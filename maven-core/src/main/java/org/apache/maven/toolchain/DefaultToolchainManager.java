@@ -43,8 +43,9 @@ public class DefaultToolchainManager
     @Requirement( role = ToolchainFactory.class )
     Map<String, ToolchainFactory> factories;
 
-    public Toolchain getToolchainFromBuildContext( String type, MavenSession session )
-    {
+    public Toolchain getToolchainFromBuildContext( String type, MavenSession session ) {
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(type, "type cannot be null");
         Map<String, Object> context = retrieveContext( session );
 
         ToolchainModel model = (ToolchainModel) context.get( getStorageKey( type ) );
@@ -70,7 +71,7 @@ public class DefaultToolchainManager
             }
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     Map<String, Object> retrieveContext( MavenSession session )

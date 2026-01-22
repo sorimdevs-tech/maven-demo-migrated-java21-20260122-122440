@@ -47,7 +47,7 @@ public class DefaultProfileManagerTest
 
         Activation nonActivation = new Activation();
 
-        nonActivation.setJdk( "19.2" );
+        nonActivation.setJdk( "19 // TODO: Consider extracting as named constant.2" );
 
         notActivated.setActivation( nonActivation );
 

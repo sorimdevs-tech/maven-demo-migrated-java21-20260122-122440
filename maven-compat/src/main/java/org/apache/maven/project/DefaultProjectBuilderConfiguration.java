@@ -44,8 +44,8 @@ public class DefaultProjectBuilderConfiguration
     {
     }
 
-    public ProjectBuilderConfiguration setGlobalProfileManager( ProfileManager globalProfileManager )
-    {
+    public ProjectBuilderConfiguration setGlobalProfileManager( ProfileManager globalProfileManager ) {
+        Objects.requireNonNull(globalProfileManager, "globalProfileManager cannot be null");
         this.globalProfileManager = globalProfileManager;
         return this;
     }
@@ -55,8 +55,8 @@ public class DefaultProjectBuilderConfiguration
         return globalProfileManager;
     }
 
-    public ProjectBuilderConfiguration setLocalRepository( ArtifactRepository localRepository )
-    {
+    public ProjectBuilderConfiguration setLocalRepository( ArtifactRepository localRepository ) {
+        Objects.requireNonNull(localRepository, "localRepository cannot be null");
         this.localRepository = localRepository;
         return this;
     }
@@ -87,8 +87,8 @@ public class DefaultProjectBuilderConfiguration
         return executionProperties;
     }
 
-    public ProjectBuilderConfiguration setExecutionProperties( Properties executionProperties )
-    {
+    public ProjectBuilderConfiguration setExecutionProperties( Properties executionProperties ) {
+        Objects.requireNonNull(executionProperties, "executionProperties cannot be null");
         this.executionProperties = executionProperties;
         return this;
     }
@@ -98,8 +98,8 @@ public class DefaultProjectBuilderConfiguration
         return buildStartTime;
     }
 
-    public ProjectBuilderConfiguration setBuildStartTime( Date buildStartTime )
-    {
+    public ProjectBuilderConfiguration setBuildStartTime( Date buildStartTime ) {
+        Objects.requireNonNull(buildStartTime, "buildStartTime cannot be null");
         this.buildStartTime = buildStartTime;
         return this;
     }

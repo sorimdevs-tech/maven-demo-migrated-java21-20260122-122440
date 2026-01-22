@@ -27,7 +27,7 @@ import org.apache.maven.model.building.ModelProblemCollector;
  * Checks the model for missing or invalid values.
  * 
  * @author <a href="mailto:trygvis@inamo.no">Trygve Laugst&oslash;l</a>
- * @version $Id: ModelValidator.java 800451 2009-08-03 16:20:06Z bentmann $
+ * @version $Id$
  */
 public interface ModelValidator
 {

@@ -113,7 +113,7 @@ public final class ProjectUtils
             }
             else
             {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         }
         catch ( ComponentLookupException e )

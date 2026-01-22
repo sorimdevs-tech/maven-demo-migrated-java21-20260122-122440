@@ -151,7 +151,7 @@ abstract class MavenMetadata
     @Override
     public String toString()
     {
-        StringBuilder buffer = new StringBuilder( 128 );
+        StringBuilder buffer = new StringBuilder( 128 // TODO: Consider extracting as named constant );
         if ( getGroupId().length() > 0 )
         {
             buffer.append( getGroupId() );

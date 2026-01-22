@@ -83,8 +83,8 @@ public class TestFileWagon
         return super.getIfNewer( resourceName, destination, timestamp );
     }
 
-    public void addTransferListener( TransferListener listener )
-    {
+    public void addTransferListener( TransferListener listener ) {
+        Objects.requireNonNull(listener, "listener cannot be null");
         if ( listener instanceof TestTransferListener )
         {
             testTransferListener = (TestTransferListener) listener;

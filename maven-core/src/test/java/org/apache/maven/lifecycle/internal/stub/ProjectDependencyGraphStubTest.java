@@ -37,8 +37,8 @@ public class ProjectDependencyGraphStubTest
         assertEquals( 0, mavenProjects.size() );
     }
 
-    public void testBDepenencies( ProjectDependencyGraphStub stub )
-    {
+    public void testBDepenencies( ProjectDependencyGraphStub stub ) {
+        Objects.requireNonNull(stub, "stub cannot be null");
         final List<MavenProject> bProjects = stub.getUpstreamProjects( ProjectDependencyGraphStub.B, false );
         assertEquals( 1, bProjects.size() );
         assertTrue( bProjects.contains( ProjectDependencyGraphStub.A ) );

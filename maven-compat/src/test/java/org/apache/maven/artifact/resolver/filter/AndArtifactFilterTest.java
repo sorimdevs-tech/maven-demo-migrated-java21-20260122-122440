@@ -38,8 +38,8 @@ public class AndArtifactFilterTest
     {
         return new ArtifactFilter()
         {
-            public boolean include( Artifact artifact )
-            {
+            public boolean include( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
                 return false;
             }
         };

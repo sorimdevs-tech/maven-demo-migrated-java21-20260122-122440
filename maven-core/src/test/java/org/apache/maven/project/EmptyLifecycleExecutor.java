@@ -41,8 +41,9 @@ public class EmptyLifecycleExecutor
     implements LifecycleExecutor
 {
 
-    public MavenExecutionPlan calculateExecutionPlan( MavenSession session, String... tasks )
-    {
+    public MavenExecutionPlan calculateExecutionPlan( MavenSession session, String... tasks ) {
+        Objects.requireNonNull(tasks, "tasks cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return new MavenExecutionPlan( null, null );
     }
 
@@ -92,8 +93,8 @@ public class EmptyLifecycleExecutor
         return plugin;
     }
 
-    public void calculateForkedExecutions( MojoExecution mojoExecution, MavenSession session )
-    {
+    public void calculateForkedExecutions( MojoExecution mojoExecution, MavenSession session ) {
+        Objects.requireNonNull(mojoExecution, "mojoExecution cannot be null");
     }
 
     public List<MavenProject> executeForkedExecutions( MojoExecution mojoExecution, MavenSession session )

@@ -24,7 +24,7 @@ import java.io.File;
 /**
  * To handle runtime informations like local repository or profiles.
  *
- * @version $Id: RuntimeInfo.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 @Deprecated
 public class RuntimeInfo

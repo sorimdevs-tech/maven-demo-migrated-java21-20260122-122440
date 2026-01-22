@@ -73,17 +73,17 @@ public class CompletionServiceStub
     public Future<ProjectSegment> take()
         throws InterruptedException
     {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public Future<ProjectSegment> poll()
     {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public Future<ProjectSegment> poll( long timeout, TimeUnit unit )
         throws InterruptedException
     {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 }

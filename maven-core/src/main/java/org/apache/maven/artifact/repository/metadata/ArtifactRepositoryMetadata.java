@@ -30,7 +30,7 @@ import org.apache.maven.artifact.versioning.VersionRange;
  * Metadata for the artifact directory of the repository.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: ArtifactRepositoryMetadata.java 932128 2010-04-08 21:29:56Z bentmann $
+ * @version $Id$
  */
 public class ArtifactRepositoryMetadata
     extends AbstractRepositoryMetadata
@@ -72,7 +72,7 @@ public class ArtifactRepositoryMetadata
     public String getBaseVersion()
     {
         // Don't want the artifact's version in here, as this is stored in the directory above that
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public Object getKey()
@@ -115,11 +115,11 @@ public class ArtifactRepositoryMetadata
 
     public ArtifactRepository getRepository()
     {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
-    public void setRepository( ArtifactRepository remoteRepository )
-    {
+    public void setRepository( ArtifactRepository remoteRepository ) {
+        Objects.requireNonNull(remoteRepository, "remoteRepository cannot be null");
         /*
          * NOTE: Metadata at the g:a level contains a collection of available versions. After merging, we can't tell
          * which repository provides which version so the metadata manager must not restrict the artifact resolution to

@@ -25,7 +25,7 @@ import org.apache.maven.project.ProjectBuildingException;
 
 /**
  * @author Jason van Zyl
- * @version $Id: MavenExecutionException.java 824507 2009-10-12 21:31:09Z bentmann $
+ * @version $Id$
  */
 public class MavenExecutionException
     extends Exception

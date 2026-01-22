@@ -76,8 +76,8 @@ public class LifecycleStarter
     @Requirement
     private ThreadConfigurationService threadConfigService;
 
-    public void execute( MavenSession session )
-    {
+    public void execute( MavenSession session ) {
+        Objects.requireNonNull(session, "session cannot be null");
         eventCatapult.fire( ExecutionEvent.Type.SessionStarted, session, null );
 
         MavenExecutionResult result = session.getResult();

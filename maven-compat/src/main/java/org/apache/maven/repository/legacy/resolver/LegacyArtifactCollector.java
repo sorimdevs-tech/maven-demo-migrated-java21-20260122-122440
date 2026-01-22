@@ -37,7 +37,7 @@ import org.apache.maven.repository.legacy.resolver.conflict.ConflictResolver;
  * along with their metadata. No artifacts are downloaded.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: LegacyArtifactCollector.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 @Deprecated
 public interface LegacyArtifactCollector

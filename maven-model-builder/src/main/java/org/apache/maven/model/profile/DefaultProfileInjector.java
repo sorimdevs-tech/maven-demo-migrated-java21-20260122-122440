@@ -52,8 +52,11 @@ public class DefaultProfileInjector
     private ProfileModelMerger merger = new ProfileModelMerger();
 
     public void injectProfile( Model model, Profile profile, ModelBuildingRequest request,
-                               ModelProblemCollector problems )
-    {
+                               ModelProblemCollector problems ) {
+        Objects.requireNonNull(problems, "problems cannot be null");
+        Objects.requireNonNull(request, "request cannot be null");
+        Objects.requireNonNull(profile, "profile cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
         if ( profile != null )
         {
             merger.mergeModelBase( model, profile );
@@ -73,8 +76,9 @@ public class DefaultProfileInjector
         extends MavenModelMerger
     {
 
-        public void mergeModelBase( ModelBase target, ModelBase source )
-        {
+        public void mergeModelBase( ModelBase target, ModelBase source ) {
+        Objects.requireNonNull(source, "source cannot be null");
+        Objects.requireNonNull(target, "target cannot be null");
             mergeModelBase( target, source, true, Collections.emptyMap() );
         }
 

@@ -62,8 +62,8 @@ class DefaultModelBuildingResult
         return effectiveModel;
     }
 
-    public DefaultModelBuildingResult setEffectiveModel( Model model )
-    {
+    public DefaultModelBuildingResult setEffectiveModel( Model model ) {
+        Objects.requireNonNull(model, "model cannot be null");
         this.effectiveModel = model;
 
         return this;
@@ -96,8 +96,8 @@ class DefaultModelBuildingResult
         return rawModels.get( modelId );
     }
 
-    public DefaultModelBuildingResult setRawModel( String modelId, Model rawModel )
-    {
+    public DefaultModelBuildingResult setRawModel( String modelId, Model rawModel ) {
+        Objects.requireNonNull(rawModel, "rawModel cannot be null");
         if ( modelId == null )
         {
             throw new IllegalArgumentException( "no model identifier specified" );
@@ -113,8 +113,8 @@ class DefaultModelBuildingResult
         return activePomProfiles.get( modelId );
     }
 
-    public DefaultModelBuildingResult setActivePomProfiles( String modelId, List<Profile> activeProfiles )
-    {
+    public DefaultModelBuildingResult setActivePomProfiles( String modelId, List<Profile> activeProfiles ) {
+        Objects.requireNonNull(activeProfiles, "activeProfiles cannot be null");
         if ( modelId == null )
         {
             throw new IllegalArgumentException( "no model identifier specified" );
@@ -156,8 +156,8 @@ class DefaultModelBuildingResult
         return problems;
     }
 
-    public DefaultModelBuildingResult setProblems( List<ModelProblem> problems )
-    {
+    public DefaultModelBuildingResult setProblems( List<ModelProblem> problems ) {
+        Objects.requireNonNull(problems, "problems cannot be null");
         if ( problems != null )
         {
             this.problems = new ArrayList<ModelProblem>( problems );

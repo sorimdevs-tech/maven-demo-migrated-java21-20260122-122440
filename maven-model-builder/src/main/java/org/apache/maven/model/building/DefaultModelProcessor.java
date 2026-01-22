@@ -42,20 +42,20 @@ public class DefaultModelProcessor
     @Requirement
     private ModelReader reader;
 
-    public DefaultModelProcessor setModelLocator( ModelLocator locator )
-    {
+    public DefaultModelProcessor setModelLocator( ModelLocator locator ) {
+        Objects.requireNonNull(locator, "locator cannot be null");
         this.locator = locator;
         return this;
     }
 
-    public DefaultModelProcessor setModelReader( ModelReader reader )
-    {
+    public DefaultModelProcessor setModelReader( ModelReader reader ) {
+        Objects.requireNonNull(reader, "reader cannot be null");
         this.reader = reader;
         return this;
     }
 
-    public File locatePom( File projectDirectory )
-    {
+    public File locatePom( File projectDirectory ) {
+        Objects.requireNonNull(projectDirectory, "projectDirectory cannot be null");
         return locator.locatePom( projectDirectory );
     }
 

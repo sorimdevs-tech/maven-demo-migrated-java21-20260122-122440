@@ -72,8 +72,9 @@ public class PomTestWrapper
         return ( pomFile != null ) ? pomFile.getParentFile() : null;
     }
 
-    public void setValueOnModel( String expression, Object value )
-    {
+    public void setValueOnModel( String expression, Object value ) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(expression, "expression cannot be null");
         context.setValue( expression, value );
     }
 
@@ -109,7 +110,7 @@ public class PomTestWrapper
         }
         catch ( JXPathNotFoundException e )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

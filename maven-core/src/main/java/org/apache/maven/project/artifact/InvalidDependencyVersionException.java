@@ -30,7 +30,7 @@ import org.apache.maven.project.InvalidProjectVersionException;
  * Thrown if a dependency has an invalid version.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: InvalidDependencyVersionException.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 public class InvalidDependencyVersionException
     extends InvalidProjectVersionException

@@ -138,8 +138,10 @@ public class DefaultSettingsValidatorTest
 
         public List<String> messages = new ArrayList<String>();
 
-        public void add( Severity severity, String message, int line, int column, Exception cause )
-        {
+        public void add( Severity severity, String message, int line, int column, Exception cause ) {
+        Objects.requireNonNull(cause, "cause cannot be null");
+        Objects.requireNonNull(message, "message cannot be null");
+        Objects.requireNonNull(severity, "severity cannot be null");
             messages.add( message );
         }
 

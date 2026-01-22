@@ -44,8 +44,8 @@ public class DefaultSettingsBuildingRequest
         return globalSettingsFile;
     }
 
-    public DefaultSettingsBuildingRequest setGlobalSettingsFile( File globalSettingsFile )
-    {
+    public DefaultSettingsBuildingRequest setGlobalSettingsFile( File globalSettingsFile ) {
+        Objects.requireNonNull(globalSettingsFile, "globalSettingsFile cannot be null");
         this.globalSettingsFile = globalSettingsFile;
 
         return this;
@@ -56,8 +56,8 @@ public class DefaultSettingsBuildingRequest
         return userSettingsFile;
     }
 
-    public DefaultSettingsBuildingRequest setUserSettingsFile( File userSettingsFile )
-    {
+    public DefaultSettingsBuildingRequest setUserSettingsFile( File userSettingsFile ) {
+        Objects.requireNonNull(userSettingsFile, "userSettingsFile cannot be null");
         this.userSettingsFile = userSettingsFile;
 
         return this;

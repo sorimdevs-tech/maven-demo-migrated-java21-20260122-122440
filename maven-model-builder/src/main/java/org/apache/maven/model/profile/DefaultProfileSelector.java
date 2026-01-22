@@ -45,8 +45,8 @@ public class DefaultProfileSelector
     @Requirement( role = ProfileActivator.class )
     private List<ProfileActivator> activators = new ArrayList<ProfileActivator>();
 
-    public DefaultProfileSelector addProfileActivator( ProfileActivator profileActivator )
-    {
+    public DefaultProfileSelector addProfileActivator( ProfileActivator profileActivator ) {
+        Objects.requireNonNull(profileActivator, "profileActivator cannot be null");
         if ( profileActivator != null )
         {
             activators.add( profileActivator );

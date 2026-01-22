@@ -43,8 +43,10 @@ public class DefaultReportingConverter
     implements ReportingConverter
 {
 
-    public void convertReporting( Model model, ModelBuildingRequest request, ModelProblemCollector problems )
-    {
+    public void convertReporting( Model model, ModelBuildingRequest request, ModelProblemCollector problems ) {
+        Objects.requireNonNull(problems, "problems cannot be null");
+        Objects.requireNonNull(request, "request cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
         Reporting reporting = model.getReporting();
 
         if ( reporting == null )
@@ -156,7 +158,7 @@ public class DefaultReportingConverter
             }
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     private boolean isSitePlugin( Plugin plugin )

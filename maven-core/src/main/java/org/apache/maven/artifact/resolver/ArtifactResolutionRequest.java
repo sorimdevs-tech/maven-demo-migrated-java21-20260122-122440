@@ -96,15 +96,15 @@ public class ArtifactResolutionRequest
         return artifact;
     }
 
-    public ArtifactResolutionRequest setArtifact( Artifact artifact )
-    {
+    public ArtifactResolutionRequest setArtifact( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         this.artifact = artifact;
 
         return this;
     }
 
-    public ArtifactResolutionRequest setArtifactDependencies( Set<Artifact> artifactDependencies )
-    {
+    public ArtifactResolutionRequest setArtifactDependencies( Set<Artifact> artifactDependencies ) {
+        Objects.requireNonNull(artifactDependencies, "artifactDependencies cannot be null");
         this.artifactDependencies = artifactDependencies;
 
         return this;
@@ -120,8 +120,8 @@ public class ArtifactResolutionRequest
         return localRepository;
     }
 
-    public ArtifactResolutionRequest setLocalRepository( ArtifactRepository localRepository )
-    {
+    public ArtifactResolutionRequest setLocalRepository( ArtifactRepository localRepository ) {
+        Objects.requireNonNull(localRepository, "localRepository cannot be null");
         this.localRepository = localRepository;
 
         return this;
@@ -132,8 +132,8 @@ public class ArtifactResolutionRequest
         return remoteRepositories;
     }
 
-    public ArtifactResolutionRequest setRemoteRepositories( List<ArtifactRepository> remoteRepositories )
-    {
+    public ArtifactResolutionRequest setRemoteRepositories( List<ArtifactRepository> remoteRepositories ) {
+        Objects.requireNonNull(remoteRepositories, "remoteRepositories cannot be null");
         this.remoteRepositories = remoteRepositories;
 
         return this;
@@ -150,8 +150,8 @@ public class ArtifactResolutionRequest
         return collectionFilter;
     }
 
-    public ArtifactResolutionRequest setCollectionFilter( ArtifactFilter filter )
-    {
+    public ArtifactResolutionRequest setCollectionFilter( ArtifactFilter filter ) {
+        Objects.requireNonNull(filter, "filter cannot be null");
         this.collectionFilter = filter;
 
         return this;
@@ -181,8 +181,8 @@ public class ArtifactResolutionRequest
         return listeners;
     }
 
-    public ArtifactResolutionRequest setListeners( List<ResolutionListener> listeners )
-    {        
+    public ArtifactResolutionRequest setListeners( List<ResolutionListener> listeners ) {
+        Objects.requireNonNull(listeners, "listeners cannot be null");        
         this.listeners = listeners;
         
         return this;
@@ -200,8 +200,8 @@ public class ArtifactResolutionRequest
         return managedVersionMap;
     }
 
-    public ArtifactResolutionRequest setManagedVersionMap( Map managedVersionMap )
-    {
+    public ArtifactResolutionRequest setManagedVersionMap( Map managedVersionMap ) {
+        Objects.requireNonNull(managedVersionMap, "managedVersionMap cannot be null");
         this.managedVersionMap = managedVersionMap;
 
         return this;
@@ -245,11 +245,11 @@ public class ArtifactResolutionRequest
 
     public RepositoryCache getCache()
     {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
-    public ArtifactResolutionRequest setCache( RepositoryCache cache )
-    {
+    public ArtifactResolutionRequest setCache( RepositoryCache cache ) {
+        Objects.requireNonNull(cache, "cache cannot be null");
         return this;
     }
 

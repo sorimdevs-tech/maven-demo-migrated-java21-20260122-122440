@@ -141,8 +141,8 @@ public class DefaultBeanConfigurator
             return evaluate( expression, null );
         }
 
-        public File alignToBaseDirectory( File file )
-        {
+        public File alignToBaseDirectory( File file ) {
+        Objects.requireNonNull(file, "file cannot be null");
             if ( translator != null )
             {
                 return translator.translatePath( file );

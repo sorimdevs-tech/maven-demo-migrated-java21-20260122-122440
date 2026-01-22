@@ -23,7 +23,7 @@ package org.apache.maven.artifact;
  * Exception that occurs when an artifact file is used, but has not been resolved.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: DependencyResolutionRequiredException.java 829934 2009-10-26 20:16:00Z bentmann $
+ * @version $Id$
  * @todo it may be better for artifact.getFile() to throw it - perhaps it is a runtime exception?
  */
 public class DependencyResolutionRequiredException

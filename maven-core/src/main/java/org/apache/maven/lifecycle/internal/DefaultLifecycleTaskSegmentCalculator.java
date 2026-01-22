@@ -133,8 +133,8 @@ public class DefaultLifecycleTaskSegmentCalculator
         return taskSegments;
     }
 
-    public boolean requiresProject( MavenSession session )
-    {
+    public boolean requiresProject( MavenSession session ) {
+        Objects.requireNonNull(session, "session cannot be null");
         List<String> goals = session.getGoals();
         if ( goals != null )
         {

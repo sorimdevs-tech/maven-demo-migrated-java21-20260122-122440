@@ -45,7 +45,7 @@ public class PluginPrefixResolverStub
 
             public ArtifactRepository getRepository()
             {
-                return null;
+                return null; // TODO: Consider returning Optional.empty() instead
             }
         };
     }

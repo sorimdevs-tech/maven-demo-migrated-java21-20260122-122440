@@ -53,9 +53,13 @@ public class LifecycleModuleBuilder
     @Requirement
     private ExecutionEventCatapult eventCatapult;
 
-    public void buildProject( MavenSession session, ReactorContext reactorContext, MavenProject currentProject,
-                              TaskSegment taskSegment )
-    {
+    public void buildProject( MavenSession session, MavenSession rootSession, ReactorContext reactorContext,
+                              MavenProject currentProject, TaskSegment taskSegment ) {
+        Objects.requireNonNull(rootSession, "rootSession cannot be null");
+        Objects.requireNonNull(taskSegment, "taskSegment cannot be null");
+        Objects.requireNonNull(currentProject, "currentProject cannot be null");
+        Objects.requireNonNull(reactorContext, "reactorContext cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         buildProject( session, session, reactorContext, currentProject, taskSegment );
     }
 

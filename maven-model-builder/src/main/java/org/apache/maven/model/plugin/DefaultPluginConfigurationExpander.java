@@ -41,8 +41,10 @@ public class DefaultPluginConfigurationExpander
     implements PluginConfigurationExpander
 {
 
-    public void expandPluginConfiguration( Model model, ModelBuildingRequest request, ModelProblemCollector problems )
-    {
+    public void expandPluginConfiguration( Model model, ModelBuildingRequest request, ModelProblemCollector problems ) {
+        Objects.requireNonNull(problems, "problems cannot be null");
+        Objects.requireNonNull(request, "request cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
         Build build = model.getBuild();
 
         if ( build != null )

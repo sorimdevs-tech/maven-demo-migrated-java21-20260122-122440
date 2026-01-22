@@ -28,7 +28,7 @@ import java.util.List;
 
 /**
  *
- * @version $Id: PathTranslatingPostProcessor.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 @Deprecated
 public class PathTranslatingPostProcessor
@@ -50,8 +50,9 @@ public class PathTranslatingPostProcessor
     }
 
     public Object execute( String expression,
-                                      Object value )
-    {
+                                      Object value ) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(expression, "expression cannot be null");
         expression = ValueSourceUtils.trimPrefix( expression, expressionPrefixes, true );
 
         if ( projectDir != null && value != null && unprefixedPathKeys.contains( expression ) )

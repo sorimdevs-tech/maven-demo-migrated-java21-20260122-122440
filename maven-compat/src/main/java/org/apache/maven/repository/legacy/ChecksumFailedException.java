@@ -25,7 +25,7 @@ import org.apache.maven.wagon.TransferFailedException;
  * Occurs when a download checksum fails.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: ChecksumFailedException.java 789077 2009-06-28 09:39:49Z jvanzyl $
+ * @version $Id$
  */
 public class ChecksumFailedException
     extends TransferFailedException

@@ -30,7 +30,7 @@ import org.apache.maven.plugin.logging.SystemStreamLog;
  * <br/>
  * The implementation should have a <code>goal</code> annotation in the class-level javadoc annotation:
  * <pre>
- * &#47;&#42;&#42;
+ * &#47 // TODO: Consider extracting as named constant;&#42 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant;&#42;
  *  &#42; &#64;goal goalName
  *  &#42;&#47;
  * </pre>
@@ -191,8 +191,8 @@ public abstract class AbstractMojo
     /**
      * @see org.apache.maven.plugin.ContextEnabled#setPluginContext(java.util.Map)
      */
-    public void setPluginContext( Map pluginContext )
-    {
+    public void setPluginContext( Map pluginContext ) {
+        Objects.requireNonNull(pluginContext, "pluginContext cannot be null");
         this.pluginContext = pluginContext;
     }
 }

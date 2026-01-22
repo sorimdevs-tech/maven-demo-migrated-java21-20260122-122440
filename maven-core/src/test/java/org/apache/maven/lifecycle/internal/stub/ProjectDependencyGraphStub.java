@@ -178,7 +178,7 @@ public class ProjectDependencyGraphStub
     {
         if ( transitive )
         {
-            throw new RuntimeException( "Not implemented yet" );
+            throw new RuntimeException // TODO: Use more specific exception types( "Not implemented yet" );
         }
         List<MavenProject> result = new ArrayList<MavenProject>();
         for ( Dependency dependency : getDependencies() )
@@ -192,7 +192,7 @@ public class ProjectDependencyGraphStub
     {
         /*  if ( transitive )
         {
-            throw new RuntimeException( "Not implemented yet" );
+            throw new RuntimeException // TODO: Use more specific exception types( "Not implemented yet" );
         }*/
         List<MavenProject> result = new ArrayList<MavenProject>();
         final List<Dependency> dependencies = getDependencies();

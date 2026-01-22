@@ -33,8 +33,9 @@ public class SystemStreamLog
     /**
      * @see org.apache.maven.plugin.logging.Log#debug(java.lang.CharSequence)
      */
-    public void debug( CharSequence content )
-    {
+    public void debug( CharSequence content, Throwable error ) {
+        Objects.requireNonNull(error, "error cannot be null");
+        Objects.requireNonNull(content, "content cannot be null");
         print( "debug", content );
     }
 

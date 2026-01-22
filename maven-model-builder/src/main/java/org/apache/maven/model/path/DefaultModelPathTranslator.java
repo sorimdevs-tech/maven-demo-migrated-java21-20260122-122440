@@ -44,14 +44,16 @@ public class DefaultModelPathTranslator
     @Requirement
     private PathTranslator pathTranslator;
 
-    public DefaultModelPathTranslator setPathTranslator( PathTranslator pathTranslator )
-    {
+    public DefaultModelPathTranslator setPathTranslator( PathTranslator pathTranslator ) {
+        Objects.requireNonNull(pathTranslator, "pathTranslator cannot be null");
         this.pathTranslator = pathTranslator;
         return this;
     }
 
-    public void alignToBaseDirectory( Model model, File basedir, ModelBuildingRequest request )
-    {
+    public void alignToBaseDirectory( Model model, File basedir, ModelBuildingRequest request ) {
+        Objects.requireNonNull(request, "request cannot be null");
+        Objects.requireNonNull(basedir, "basedir cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
         if ( model == null || basedir == null )
         {
             return;

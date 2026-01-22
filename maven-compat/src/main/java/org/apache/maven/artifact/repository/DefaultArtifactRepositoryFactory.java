@@ -63,8 +63,10 @@ public class DefaultArtifactRepositoryFactory
 
     public ArtifactRepository createDeploymentArtifactRepository( String id, String url,
                                                                   ArtifactRepositoryLayout repositoryLayout,
-                                                                  boolean uniqueVersion )
-    {
+                                                                  boolean uniqueVersion ) {
+        Objects.requireNonNull(repositoryLayout, "repositoryLayout cannot be null");
+        Objects.requireNonNull(url, "url cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
         return injectSession( factory.createDeploymentArtifactRepository( id, url, repositoryLayout, uniqueVersion ),
                               false );
     }
@@ -80,18 +82,19 @@ public class DefaultArtifactRepositoryFactory
     public ArtifactRepository createArtifactRepository( String id, String url,
                                                         ArtifactRepositoryLayout repositoryLayout,
                                                         ArtifactRepositoryPolicy snapshots,
-                                                        ArtifactRepositoryPolicy releases )
-    {
+                                                        ArtifactRepositoryPolicy releases ) {
+        Objects.requireNonNull(releases, "releases cannot be null");
+        Objects.requireNonNull(snapshots, "snapshots cannot be null");
         return injectSession( factory.createArtifactRepository( id, url, repositoryLayout, snapshots, releases ), true );
     }
 
-    public void setGlobalUpdatePolicy( String updatePolicy )
-    {
+    public void setGlobalUpdatePolicy( String updatePolicy ) {
+        Objects.requireNonNull(updatePolicy, "updatePolicy cannot be null");
         factory.setGlobalUpdatePolicy( updatePolicy );
     }
 
-    public void setGlobalChecksumPolicy( String checksumPolicy )
-    {
+    public void setGlobalChecksumPolicy( String checksumPolicy ) {
+        Objects.requireNonNull(checksumPolicy, "checksumPolicy cannot be null");
         factory.setGlobalChecksumPolicy( checksumPolicy );
     }
 

@@ -79,8 +79,8 @@ public class DefaultLifecycleExecutor
     private LifecycleStarter lifecycleStarter;
 
 
-    public void execute( MavenSession session )
-    {
+    public void execute( MavenSession session ) {
+        Objects.requireNonNull(session, "session cannot be null");
         lifecycleStarter.execute( session );
     }
 

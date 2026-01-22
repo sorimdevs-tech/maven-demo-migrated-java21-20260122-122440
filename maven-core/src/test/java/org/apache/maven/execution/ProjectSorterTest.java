@@ -41,7 +41,7 @@ import org.codehaus.plexus.util.dag.CycleDetectedException;
  * Test sorting projects by dependencies.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: ProjectSorterTest.java 828259 2009-10-21 23:49:07Z bentmann $
+ * @version $Id$
  */
 public class ProjectSorterTest
     extends TestCase
@@ -300,7 +300,7 @@ public class ProjectSorterTest
 
         projects = new ProjectSorter( projects ).getSortedProjects();
 
-        System.out.println( projects );
+        System.out.println // TODO: Consider using a logging framework like SLF4J( projects );
 
         assertEquals( parentProject, projects.get( 0 ) );
 

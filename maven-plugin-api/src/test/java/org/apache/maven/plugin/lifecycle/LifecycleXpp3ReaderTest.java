@@ -29,7 +29,7 @@ import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
  * Test the lifecycle reader.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: LifecycleXpp3ReaderTest.java 770390 2009-04-30 18:49:42Z jvanzyl $
+ * @version $Id$
  */
 public class LifecycleXpp3ReaderTest
     extends TestCase

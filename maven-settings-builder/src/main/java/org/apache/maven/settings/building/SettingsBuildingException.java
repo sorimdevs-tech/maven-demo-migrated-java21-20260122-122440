@@ -65,7 +65,7 @@ public class SettingsBuildingException
 
     private static String toMessage( List<SettingsProblem> problems )
     {
-        StringWriter buffer = new StringWriter( 1024 );
+        StringWriter buffer = new StringWriter( 1024 // TODO: Consider extracting as named constant );
 
         PrintWriter writer = new PrintWriter( buffer );
 

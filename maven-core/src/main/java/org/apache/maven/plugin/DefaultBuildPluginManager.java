@@ -122,7 +122,7 @@ public class DefaultBuildPluginManager
         }
         catch ( NoClassDefFoundError e )
         {
-            ByteArrayOutputStream os = new ByteArrayOutputStream( 1024 );
+            ByteArrayOutputStream os = new ByteArrayOutputStream( 1024 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant );
             PrintStream ps = new PrintStream( os );
             ps.println( "A required class was missing while executing " + mojoDescriptor.getId() + ": "
                 + e.getMessage() );

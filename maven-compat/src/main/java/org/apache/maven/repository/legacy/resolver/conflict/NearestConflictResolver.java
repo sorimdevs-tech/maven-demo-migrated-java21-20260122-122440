@@ -28,7 +28,7 @@ import org.codehaus.plexus.component.annotations.Component;
  *
  * @author <a href="mailto:jason@maven.org">Jason van Zyl</a>
  * @author <a href="mailto:markhobson@gmail.com">Mark Hobson</a>
- * @version $Id: NearestConflictResolver.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  * @since 3.0
  */
 @Component( role = ConflictResolver.class, hint = "nearest" )
@@ -42,8 +42,9 @@ public class NearestConflictResolver
     *      org.apache.maven.artifact.resolver.ResolutionNode)
     */
 
-    public ResolutionNode resolveConflict( ResolutionNode node1, ResolutionNode node2 )
-    {
+    public ResolutionNode resolveConflict( ResolutionNode node1, ResolutionNode node2 ) {
+        Objects.requireNonNull(node2, "node2 cannot be null");
+        Objects.requireNonNull(node1, "node1 cannot be null");
         return node1.getDepth() <= node2.getDepth() ? node1 : node2;
     }
 }

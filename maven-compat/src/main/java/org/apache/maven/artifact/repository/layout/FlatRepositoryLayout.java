@@ -29,7 +29,7 @@ import org.codehaus.plexus.component.annotations.Component;
  * The code in this class is taken from DefaultRepositorylayout, located at:
  * http://svn.apache.org/viewvc/maven/components/trunk/maven-artifact/src/main/java/org/apache/maven/artifact/repository/layout/DefaultRepositoryLayout.java
  *
- * @version $Id: FlatRepositoryLayout.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 @Component( role = ArtifactRepositoryLayout.class, hint = "flat" )
 public class FlatRepositoryLayout
@@ -44,8 +44,8 @@ public class FlatRepositoryLayout
         return "flat";
     }
 
-    public String pathOf( Artifact artifact )
-    {
+    public String pathOf( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         ArtifactHandler artifactHandler = artifact.getArtifactHandler();
 
         StringBuilder path = new StringBuilder( 128 );
@@ -65,8 +65,9 @@ public class FlatRepositoryLayout
         return path.toString();
     }
 
-    public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository )
-    {
+    public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository ) {
+        Objects.requireNonNull(repository, "repository cannot be null");
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         return pathOfRepositoryMetadata( metadata.getLocalFilename( repository ) );
     }
 

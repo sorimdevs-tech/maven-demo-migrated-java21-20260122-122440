@@ -29,7 +29,7 @@ import org.apache.maven.artifact.resolver.ArtifactResolutionException;
  * Occurs when ranges exclude each other and no valid value remains.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: OverConstrainedVersionException.java 828793 2009-10-22 17:34:20Z bentmann $
+ * @version $Id$
  */
 public class OverConstrainedVersionException
     extends ArtifactResolutionException

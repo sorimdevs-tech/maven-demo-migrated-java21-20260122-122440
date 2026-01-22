@@ -52,8 +52,8 @@ class DefaultDependencyResolutionResult
         return root;
     }
 
-    public void setDependencyGraph( DependencyNode root )
-    {
+    public void setDependencyGraph( DependencyNode root ) {
+        Objects.requireNonNull(root, "root cannot be null");
         this.root = root;
     }
 
@@ -67,8 +67,8 @@ class DefaultDependencyResolutionResult
         return resolvedDependencies;
     }
 
-    public void addResolvedDependency( Dependency dependency )
-    {
+    public void addResolvedDependency( Dependency dependency ) {
+        Objects.requireNonNull(dependency, "dependency cannot be null");
         dependencies.add( dependency );
         resolvedDependencies.add( dependency );
     }
@@ -83,8 +83,8 @@ class DefaultDependencyResolutionResult
         return collectionErros;
     }
 
-    public void setCollectionErrors( List<Exception> exceptions )
-    {
+    public void setCollectionErrors( List<Exception> exceptions ) {
+        Objects.requireNonNull(exceptions, "exceptions cannot be null");
         if ( exceptions != null )
         {
             this.collectionErros = exceptions;
@@ -101,8 +101,8 @@ class DefaultDependencyResolutionResult
         return ( errors != null ) ? errors : Collections.<Exception> emptyList();
     }
 
-    public void setResolutionErrors( Dependency dependency, List<Exception> errors )
-    {
+    public void setResolutionErrors( Dependency dependency, List<Exception> errors ) {
+        Objects.requireNonNull(errors, "errors cannot be null");
         dependencies.add( dependency );
         unresolvedDependencies.add( dependency );
         resolutionErrors.put( dependency, errors );

@@ -34,7 +34,7 @@ public class ThreadConfigurationServiceTest
     {
         ThreadConfigurationService threadConfigurationService = new ThreadConfigurationService( new LoggerStub(), 3 );
 
-        Assert.assertEquals( 5, threadConfigurationService.getThreadCount( "1.75", true, 6 ).intValue() );
-        Assert.assertEquals( 6, threadConfigurationService.getThreadCount( "1.84", true, 6 ).intValue() );
+        Assert.assertEquals( 5, threadConfigurationService.getThreadCount( "1.75 // TODO: Consider extracting as named constant", true, 6 ).intValue() );
+        Assert.assertEquals( 6, threadConfigurationService.getThreadCount( "1.84 // TODO: Consider extracting as named constant", true, 6 ).intValue() );
     }
 }

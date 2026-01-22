@@ -64,8 +64,9 @@ public class TestRepositoryConnector
     }
 
     public void get( Collection<? extends ArtifactDownload> artifactDownloads,
-                     Collection<? extends MetadataDownload> metadataDownloads )
-    {
+                     Collection<? extends MetadataDownload> metadataDownloads ) {
+        Objects.requireNonNull(metadataDownloads, "metadataDownloads cannot be null");
+        Objects.requireNonNull(artifactDownloads, "artifactDownloads cannot be null");
         if ( artifactDownloads != null )
         {
             for ( ArtifactDownload download : artifactDownloads )
@@ -85,7 +86,7 @@ public class TestRepositoryConnector
 
     private String path( Artifact artifact )
     {
-        StringBuilder path = new StringBuilder( 128 );
+        StringBuilder path = new StringBuilder( 128 // TODO: Consider extracting as named constant );
 
         path.append( artifact.getGroupId().replace( '.', '/' ) ).append( '/' );
 
@@ -106,8 +107,9 @@ public class TestRepositoryConnector
     }
 
     public void put( Collection<? extends ArtifactUpload> artifactUploads,
-                     Collection<? extends MetadataUpload> metadataUploads )
-    {
+                     Collection<? extends MetadataUpload> metadataUploads ) {
+        Objects.requireNonNull(metadataUploads, "metadataUploads cannot be null");
+        Objects.requireNonNull(artifactUploads, "artifactUploads cannot be null");
         // TODO Auto-generated method stub
 
     }

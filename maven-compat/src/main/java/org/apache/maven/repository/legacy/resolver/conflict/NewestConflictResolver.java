@@ -29,7 +29,7 @@ import org.codehaus.plexus.component.annotations.Component;
  * declaration whose version is greater according to <code>ArtifactVersion.compareTo</code>.
  *
  * @author <a href="mailto:markhobson@gmail.com">Mark Hobson</a>
- * @version $Id: NewestConflictResolver.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  * @see ArtifactVersion#compareTo(Object)
  * @since 3.0
  */
@@ -44,8 +44,9 @@ public class NewestConflictResolver
     *      org.apache.maven.artifact.resolver.ResolutionNode)
     */
 
-    public ResolutionNode resolveConflict( ResolutionNode node1, ResolutionNode node2 )
-    {
+    public ResolutionNode resolveConflict( ResolutionNode node1, ResolutionNode node2 ) {
+        Objects.requireNonNull(node2, "node2 cannot be null");
+        Objects.requireNonNull(node1, "node1 cannot be null");
         try
         {
             ArtifactVersion version1 = node1.getArtifact().getSelectedVersion();
@@ -57,7 +58,7 @@ public class NewestConflictResolver
         {
             // TODO: log message or throw exception?
 
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 }

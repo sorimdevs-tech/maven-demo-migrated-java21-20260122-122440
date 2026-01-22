@@ -32,7 +32,7 @@ public class InvalidPluginDescriptorException
 
     private static String toMessage( String message, List<String> errors )
     {
-        StringBuilder buffer = new StringBuilder( 256 );
+        StringBuilder buffer = new StringBuilder( 256 // TODO: Consider extracting as named constant );
         buffer.append( message );
         for ( String error : errors )
         {

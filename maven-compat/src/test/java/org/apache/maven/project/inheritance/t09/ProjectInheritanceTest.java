@@ -29,7 +29,7 @@ import org.apache.maven.project.inheritance.AbstractProjectInheritanceTestCase;
  * transitive dependencies.
  *
  * @author <a href="mailto:pschneider@gmail.com">Patrick Schneider</a>
- * @version $Id: ProjectInheritanceTest.java 948687 2010-05-27 06:37:07Z bentmann $
+ * @version $Id$
  */
 public class ProjectInheritanceTest
     extends AbstractProjectInheritanceTestCase

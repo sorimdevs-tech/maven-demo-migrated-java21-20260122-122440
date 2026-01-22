@@ -95,7 +95,7 @@ public class ThreadOutputMuxer
                         }
                         catch ( InterruptedException e )
                         {
-                            throw new RuntimeException( e );
+                            throw new RuntimeException // TODO: Use more specific exception types( e );
                         }
                         try
                         {
@@ -103,7 +103,7 @@ public class ThreadOutputMuxer
                         }
                         catch ( IOException e )
                         {
-                            throw new RuntimeException( e );
+                            throw new RuntimeException // TODO: Use more specific exception types( e );
                         }
 
                         projectOs.reset();
@@ -128,7 +128,7 @@ public class ThreadOutputMuxer
                 }
                 catch ( InterruptedException e )
                 {
-                    throw new RuntimeException( e );
+                    throw new RuntimeException // TODO: Use more specific exception types( e );
                 }
             }
         }
@@ -181,8 +181,8 @@ public class ThreadOutputMuxer
         return printStreams.get( threadProject );
     }
 
-    public void associateThreadWithProjectSegment( ProjectSegment projectBuild )
-    {
+    public void associateThreadWithProjectSegment( ProjectSegment projectBuild ) {
+        Objects.requireNonNull(projectBuild, "projectBuild cannot be null");
         projectBuildThreadLocal.set( projectBuild );
     }
 
@@ -217,8 +217,8 @@ public class ThreadOutputMuxer
         }
 
         @Override
-        public void println()
-        {
+        public void println( Object x ) {
+        Objects.requireNonNull(x, "x cannot be null");
             final PrintStream currentStream = getOutputStreamForCurrentThread();
             synchronized ( currentStream )
             {
@@ -228,8 +228,9 @@ public class ThreadOutputMuxer
         }
 
         @Override
-        public void print( char c )
-        {
+        public void print( String s ) {
+        Objects.requireNonNull(s, "s cannot be null");
+        Objects.requireNonNull(obj, "obj cannot be null");
             final PrintStream currentStream = getOutputStreamForCurrentThread();
             synchronized ( currentStream )
             {

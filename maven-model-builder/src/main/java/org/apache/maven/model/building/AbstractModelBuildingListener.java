@@ -28,8 +28,8 @@ public class AbstractModelBuildingListener
     implements ModelBuildingListener
 {
 
-    public void buildExtensionsAssembled( ModelBuildingEvent event )
-    {
+    public void buildExtensionsAssembled( ModelBuildingEvent event ) {
+        Objects.requireNonNull(event, "event cannot be null");
         // default does nothing
     }
 

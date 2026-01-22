@@ -47,8 +47,10 @@ public class DefaultModelNormalizer
 
     private DuplicateMerger merger = new DuplicateMerger();
 
-    public void mergeDuplicates( Model model, ModelBuildingRequest request, ModelProblemCollector problems )
-    {
+    public void mergeDuplicates( Model model, ModelBuildingRequest request, ModelProblemCollector problems ) {
+        Objects.requireNonNull(problems, "problems cannot be null");
+        Objects.requireNonNull(request, "request cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
         Build build = model.getBuild();
         if ( build != null )
         {
@@ -97,8 +99,9 @@ public class DefaultModelNormalizer
         extends MavenModelMerger
     {
 
-        public void mergePlugin( Plugin target, Plugin source )
-        {
+        public void mergePlugin( Plugin target, Plugin source ) {
+        Objects.requireNonNull(source, "source cannot be null");
+        Objects.requireNonNull(target, "target cannot be null");
             super.mergePlugin( target, source, false, Collections.emptyMap() );
         }
 

@@ -25,7 +25,7 @@ import org.apache.maven.artifact.versioning.ArtifactVersion;
  * Describes runtime information about the application.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: RuntimeInformation.java 789541 2009-06-30 03:04:34Z jvanzyl $
+ * @version $Id$
  */
 public interface RuntimeInformation
 {

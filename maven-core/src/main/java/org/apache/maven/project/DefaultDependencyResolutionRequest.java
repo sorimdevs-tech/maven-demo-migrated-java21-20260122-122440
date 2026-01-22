@@ -61,20 +61,20 @@ public class DefaultDependencyResolutionRequest
         return session;
     }
 
-    public DependencyResolutionRequest setResolutionFilter( DependencyFilter filter )
-    {
+    public DependencyResolutionRequest setResolutionFilter( DependencyFilter filter ) {
+        Objects.requireNonNull(filter, "filter cannot be null");
         this.filter = filter;
         return this;
     }
 
-    public DependencyResolutionRequest setMavenProject( MavenProject project )
-    {
+    public DependencyResolutionRequest setMavenProject( MavenProject project ) {
+        Objects.requireNonNull(project, "project cannot be null");
         this.project = project;
         return this;
     }
 
-    public DependencyResolutionRequest setRepositorySession( RepositorySystemSession repositorySession )
-    {
+    public DependencyResolutionRequest setRepositorySession( RepositorySystemSession repositorySession ) {
+        Objects.requireNonNull(repositorySession, "repositorySession cannot be null");
         this.session = repositorySession;
         return this;
     }

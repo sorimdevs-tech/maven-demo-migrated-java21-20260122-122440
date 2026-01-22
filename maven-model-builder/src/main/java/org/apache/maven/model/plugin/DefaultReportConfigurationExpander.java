@@ -38,8 +38,10 @@ public class DefaultReportConfigurationExpander
     implements ReportConfigurationExpander
 {
 
-    public void expandPluginConfiguration( Model model, ModelBuildingRequest request, ModelProblemCollector problems )
-    {
+    public void expandPluginConfiguration( Model model, ModelBuildingRequest request, ModelProblemCollector problems ) {
+        Objects.requireNonNull(problems, "problems cannot be null");
+        Objects.requireNonNull(request, "request cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
         Reporting reporting = model.getReporting();
 
         if ( reporting != null )

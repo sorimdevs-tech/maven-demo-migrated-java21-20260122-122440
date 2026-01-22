@@ -53,7 +53,7 @@ import org.codehaus.plexus.util.StringUtils;
 
 /**
  * @author <a href="mailto:trygvis@inamo.no">Trygve Laugst&oslash;l</a>
- * @version $Id: DefaultModelValidator.java 980725 2010-07-30 10:41:52Z bentmann $
+ * @version $Id$
  */
 @Component( role = ModelValidator.class )
 public class DefaultModelValidator

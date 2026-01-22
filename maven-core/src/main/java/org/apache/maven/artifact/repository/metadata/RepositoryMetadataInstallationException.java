@@ -23,7 +23,7 @@ package org.apache.maven.artifact.repository.metadata;
  * Error while installing repository metadata.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: RepositoryMetadataInstallationException.java 829934 2009-10-26 20:16:00Z bentmann $
+ * @version $Id$
  */
 public class RepositoryMetadataInstallationException
     extends Throwable

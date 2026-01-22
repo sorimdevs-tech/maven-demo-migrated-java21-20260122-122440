@@ -154,8 +154,10 @@ public class DefaultPluginManager
         }
     }
 
-    public Plugin getPluginDefinitionForPrefix( String prefix, MavenSession session, MavenProject project )
-    {
+    public Plugin getPluginDefinitionForPrefix( String prefix, MavenSession session, MavenProject project ) {
+        Objects.requireNonNull(project, "project cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(prefix, "prefix cannot be null");
         PluginPrefixRequest request = new DefaultPluginPrefixRequest( prefix, session );
         request.setPom( project.getModel() );
 
@@ -171,7 +173,7 @@ public class DefaultPluginManager
         }
         catch ( NoPluginFoundForPrefixException e )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
@@ -193,7 +195,7 @@ public class DefaultPluginManager
         }
         catch ( Exception e )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 

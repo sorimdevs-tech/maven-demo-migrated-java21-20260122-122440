@@ -62,8 +62,8 @@ public class DefaultMetadataResolutionRequest
         return artifact;
     }
 
-    public DefaultMetadataResolutionRequest setArtifact( Artifact artifact )
-    {
+    public DefaultMetadataResolutionRequest setArtifact( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         this.artifact = artifact;
 
         return this;
@@ -74,8 +74,8 @@ public class DefaultMetadataResolutionRequest
         return repositoryRequest.getLocalRepository();
     }
 
-    public DefaultMetadataResolutionRequest setLocalRepository( ArtifactRepository localRepository )
-    {
+    public DefaultMetadataResolutionRequest setLocalRepository( ArtifactRepository localRepository ) {
+        Objects.requireNonNull(localRepository, "localRepository cannot be null");
         repositoryRequest.setLocalRepository( localRepository );
 
         return this;
@@ -86,8 +86,8 @@ public class DefaultMetadataResolutionRequest
         return repositoryRequest.getRemoteRepositories();
     }
 
-    public DefaultMetadataResolutionRequest setRemoteRepositories( List<ArtifactRepository> remoteRepositories )
-    {
+    public DefaultMetadataResolutionRequest setRemoteRepositories( List<ArtifactRepository> remoteRepositories ) {
+        Objects.requireNonNull(remoteRepositories, "remoteRepositories cannot be null");
         repositoryRequest.setRemoteRepositories( remoteRepositories );
 
         return this;

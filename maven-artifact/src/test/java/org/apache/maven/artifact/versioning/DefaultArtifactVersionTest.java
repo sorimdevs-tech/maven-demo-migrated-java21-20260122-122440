@@ -25,7 +25,7 @@ import junit.framework.TestCase;
  * Test DefaultArtifactVersion.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: DefaultArtifactVersionTest.java 900177 2010-01-17 18:22:11Z hboutemy $
+ * @version $Id$
  */
 public class DefaultArtifactVersionTest
     extends TestCase

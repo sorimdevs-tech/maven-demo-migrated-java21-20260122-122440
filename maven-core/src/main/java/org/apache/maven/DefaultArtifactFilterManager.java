@@ -35,7 +35,7 @@ import org.codehaus.plexus.component.repository.exception.ComponentLookupExcepti
 
 /**
  * @author Jason van Zyl
- * @version $Id: DefaultArtifactFilterManager.java 996480 2010-09-13 10:10:56Z bentmann $
+ * @version $Id$
  * @todo this should probably be a component with some dynamic control of filtering
  */
 @Component(role = ArtifactFilterManager.class)
@@ -147,8 +147,8 @@ public class DefaultArtifactFilterManager
     /* (non-Javadoc)
      * @see org.apache.maven.ArtifactFilterManager#excludeArtifact(java.lang.String)
      */
-    public void excludeArtifact( String artifactId )
-    {
+    public void excludeArtifact( String artifactId ) {
+        Objects.requireNonNull(artifactId, "artifactId cannot be null");
         excludedArtifacts.add( artifactId );
     }
 

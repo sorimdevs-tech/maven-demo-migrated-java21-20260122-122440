@@ -36,9 +36,9 @@ public class LegacyLocalRepositoryManager
         super( basedir );
     }
 
-    public String getPathForLocalArtifact( Artifact artifact )
-    {
-        StringBuilder path = new StringBuilder( 128 );
+    public String getPathForLocalArtifact( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
+        StringBuilder path = new StringBuilder( 128 // TODO: Consider extracting as named constant );
 
         path.append( artifact.getGroupId() ).append( '/' );
 

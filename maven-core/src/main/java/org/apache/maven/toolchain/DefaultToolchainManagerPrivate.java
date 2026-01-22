@@ -81,8 +81,9 @@ public class DefaultToolchainManagerPrivate
         return toRet.toArray( new ToolchainPrivate[toRet.size()] );
     }
 
-    public void storeToolchainToBuildContext( ToolchainPrivate toolchain, MavenSession session )
-    {
+    public void storeToolchainToBuildContext( ToolchainPrivate toolchain, MavenSession session ) {
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(toolchain, "toolchain cannot be null");
         Map<String, Object> context = retrieveContext( session );
         context.put( getStorageKey( toolchain.getType() ), toolchain.getModel() );
     }

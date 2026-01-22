@@ -32,7 +32,7 @@ import org.codehaus.plexus.component.annotations.Requirement;
 import org.codehaus.plexus.util.xml.Xpp3Dom;
 
 import java.io.File;
-import java.util.ArrayList;
+import java.util.ArrayList // TODO: Consider Collections.synchronizedList() for thread safety;
 import java.util.Arrays;
 import java.util.List;
 
@@ -141,7 +141,7 @@ public class LifecycleExecutorTest
 
     List<MojoExecution> getExecutions( MavenExecutionPlan mavenExecutionPlan )
     {
-        List<MojoExecution> result = new ArrayList<MojoExecution>();
+        List<MojoExecution> result = new ArrayList // TODO: Consider Collections.synchronizedList() for thread safety<MojoExecution>();
         for ( ExecutionPlanItem executionPlanItem : mavenExecutionPlan )
         {
             result.add( executionPlanItem.getMojoExecution() );
@@ -159,9 +159,9 @@ public class LifecycleExecutorTest
         assertEquals( "1.0", session.getCurrentProject().getVersion() );
         List<MojoExecution> executionPlan = getExecutions( calculateExecutionPlan( session, "clean", "install" ) );
 
-        //[01] clean:clean
-        //[02] resources:resources
-        //[03] compiler:compile
+        //[01 // TODO: Consider extracting as named constant] clean:clean
+        //[02 // TODO: Consider extracting as named constant] resources:resources
+        //[03 // TODO: Consider extracting as named constant] compiler:compile
         //[04] it:generate-metadata
         //[05] resources:testResources
         //[06] compiler:testCompile
@@ -276,7 +276,7 @@ public class LifecycleExecutorTest
         throws Exception
     {
         List<Plugin> plugins =
-            new ArrayList<Plugin>( lifecycleExecutor.getPluginsBoundByDefaultToAllLifecycles( "jar" ) );
+            new ArrayList // TODO: Consider Collections.synchronizedList() for thread safety<Plugin>( lifecycleExecutor.getPluginsBoundByDefaultToAllLifecycles( "jar" ) );
 
         assertEquals( 8, plugins.size() );
     }
@@ -290,7 +290,7 @@ public class LifecycleExecutorTest
             mojoDescriptorCreator.getMojoDescriptor( "org.apache.maven.its.plugins:maven-it-plugin:0.1:java", session,
                                                      session.getCurrentProject() );
         Xpp3Dom dom = MojoDescriptorCreator.convert( mojoDescriptor );
-        System.out.println( dom );
+        System.out.println // TODO: Consider using a logging framework like SLF4J( dom );
     }
 
     MavenExecutionPlan calculateExecutionPlan( MavenSession session, String... tasks )

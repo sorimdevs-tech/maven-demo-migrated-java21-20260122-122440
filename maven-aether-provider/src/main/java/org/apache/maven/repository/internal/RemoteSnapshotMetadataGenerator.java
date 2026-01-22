@@ -84,8 +84,8 @@ class RemoteSnapshotMetadataGenerator
         return snapshots.values();
     }
 
-    public Artifact transformArtifact( Artifact artifact )
-    {
+    public Artifact transformArtifact( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         if ( artifact.isSnapshot() && artifact.getVersion().equals( artifact.getBaseVersion() ) )
         {
             Object key = RemoteSnapshotMetadata.getKey( artifact );

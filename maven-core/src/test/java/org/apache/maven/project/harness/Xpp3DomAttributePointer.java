@@ -42,8 +42,9 @@ class Xpp3DomAttributePointer
     }
 
     @Override
-    public int compareChildNodePointers( NodePointer pointer1, NodePointer pointer2 )
-    {
+    public int compareChildNodePointers( NodePointer pointer1, NodePointer pointer2 ) {
+        Objects.requireNonNull(pointer2, "pointer2 cannot be null");
+        Objects.requireNonNull(pointer1, "pointer1 cannot be null");
         // should never happen because attributes have no children
         return 0;
     }
@@ -97,8 +98,8 @@ class Xpp3DomAttributePointer
     }
 
     @Override
-    public void setValue( Object value )
-    {
+    public void setValue( Object value ) {
+        Objects.requireNonNull(value, "value cannot be null");
         throw new UnsupportedOperationException();
     }
 

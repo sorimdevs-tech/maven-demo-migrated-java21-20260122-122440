@@ -45,8 +45,8 @@ public class ReactorBuildStatus
         this.projectDependencyGraph = projectDependencyGraph;
     }
 
-    public boolean isBlackListed( MavenProject project )
-    {
+    public boolean isBlackListed( MavenProject project ) {
+        Objects.requireNonNull(project, "project cannot be null");
         return blackListedProjects.contains( BuilderCommon.getKey( project ) );
     }
 
@@ -71,8 +71,8 @@ public class ReactorBuildStatus
         return halted;
     }
 
-    public boolean isHaltedOrBlacklisted( MavenProject mavenProject )
-    {
+    public boolean isHaltedOrBlacklisted( MavenProject mavenProject ) {
+        Objects.requireNonNull(mavenProject, "mavenProject cannot be null");
         return isBlackListed( mavenProject ) || isHalted();
     }
 

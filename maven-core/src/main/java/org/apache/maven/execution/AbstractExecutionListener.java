@@ -28,8 +28,8 @@ public class AbstractExecutionListener
     implements ExecutionListener
 {
 
-    public void projectDiscoveryStarted( ExecutionEvent event )
-    {
+    public void projectDiscoveryStarted( ExecutionEvent event ) {
+        Objects.requireNonNull(event, "event cannot be null");
         // default does nothing
     }
 

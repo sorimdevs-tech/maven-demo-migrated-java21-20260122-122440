@@ -25,7 +25,7 @@ import org.apache.maven.artifact.Artifact;
  * Indiciates a cycle in the dependency graph.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: CyclicDependencyException.java 828793 2009-10-22 17:34:20Z bentmann $
+ * @version $Id$
  */
 public class CyclicDependencyException
     extends ArtifactResolutionException

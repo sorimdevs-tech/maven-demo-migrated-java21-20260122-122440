@@ -25,8 +25,8 @@ import org.apache.maven.model.Profile;
 public abstract class DetectedProfileActivator
     implements ProfileActivator
 {
-    public boolean canDetermineActivation( Profile profile )
-    {
+    public boolean canDetermineActivation( Profile profile ) {
+        Objects.requireNonNull(profile, "profile cannot be null");
         return canDetectActivation( profile );
     }
 

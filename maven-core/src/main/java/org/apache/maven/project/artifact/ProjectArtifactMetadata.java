@@ -33,7 +33,7 @@ import org.codehaus.plexus.util.FileUtils;
  * Attach a POM to an artifact.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: ProjectArtifactMetadata.java 988749 2010-08-24 22:46:07Z bentmann $
+ * @version $Id$
  */
 public class ProjectArtifactMetadata
     extends AbstractArtifactMetadata
@@ -61,8 +61,8 @@ public class ProjectArtifactMetadata
         return getFilename();
     }
 
-    public String getLocalFilename( ArtifactRepository repository )
-    {
+    public String getLocalFilename( ArtifactRepository repository ) {
+        Objects.requireNonNull(repository, "repository cannot be null");
         return getFilename();
     }
 
@@ -115,8 +115,8 @@ public class ProjectArtifactMetadata
         return "project " + artifact.getGroupId() + ":" + artifact.getArtifactId();
     }
 
-    public void merge( ArtifactMetadata metadata )
-    {
+    public void merge( ArtifactMetadata metadata ) {
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         ProjectArtifactMetadata m = (ProjectArtifactMetadata) metadata;
         if ( !m.file.equals( file ) )
         {

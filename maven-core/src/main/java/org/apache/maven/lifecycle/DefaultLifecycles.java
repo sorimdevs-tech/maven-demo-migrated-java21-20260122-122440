@@ -65,8 +65,8 @@ public class DefaultLifecycles
         this.lifecycles = lifecycles;
     }
 
-    public Lifecycle get( String key )
-    {
+    public Lifecycle get( String key ) {
+        Objects.requireNonNull(key, "key cannot be null");
         return getPhaseToLifecycleMap().get( key );
     }
 

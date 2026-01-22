@@ -23,7 +23,7 @@ package org.apache.maven.repository.metadata;
  *
  * @author <a href="mailto:oleg@codehaus.org">Oleg Gusakov</a>
  *
- * @version $Id: GraphConflictResolutionException.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 public class GraphConflictResolutionException
     extends Exception

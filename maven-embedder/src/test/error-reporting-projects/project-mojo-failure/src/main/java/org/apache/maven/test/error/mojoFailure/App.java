@@ -8,7 +8,7 @@ public class App
 {
     public static void main( String[] args )
     {
-        System.out.println( "Hello World!" );
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Hello World!" );
         StringUtils utils;
     }
 }

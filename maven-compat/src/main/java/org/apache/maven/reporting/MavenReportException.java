@@ -24,7 +24,7 @@ package org.apache.maven.reporting;
  *
  * @author Brett Porter
  * @author <a href="evenisse@apache.org">Emmanuel Venisse</a>
- * @version $Id: MavenReportException.java 776785 2009-05-20 17:47:22Z jvanzyl $
+ * @version $Id$
  */
 public class MavenReportException extends Exception
 {

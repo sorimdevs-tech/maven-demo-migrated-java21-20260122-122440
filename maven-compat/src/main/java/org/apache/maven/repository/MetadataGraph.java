@@ -26,7 +26,7 @@ import java.util.Collection;
  * This is the main graph data structure used by the RepositorySystem to present tree and graph objects.
  *
  * @author Oleg Gusakov
- * @version $Id: MetadataGraph.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  *
  */
 public class MetadataGraph
@@ -49,8 +49,8 @@ public class MetadataGraph
         nodes = new ArrayList<MetadataGraphNode>( 64 );
     }
 
-    public void addNode( MetadataGraphNode node )
-    {
+    public void addNode( MetadataGraphNode node ) {
+        Objects.requireNonNull(node, "node cannot be null");
         nodes.add( node );
     }
 
@@ -60,8 +60,8 @@ public class MetadataGraph
      * @param md
      * @return
      */
-    public MetadataGraphNode findNode( MavenArtifactMetadata md )
-    {
+    public MetadataGraphNode findNode( MavenArtifactMetadata md ) {
+        Objects.requireNonNull(md, "md cannot be null");
         for ( MetadataGraphNode mgn : nodes )
         {
             if ( mgn.metadata.equals( md ) )

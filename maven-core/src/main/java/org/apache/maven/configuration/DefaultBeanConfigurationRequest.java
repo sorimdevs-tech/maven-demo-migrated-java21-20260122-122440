@@ -50,8 +50,8 @@ public class DefaultBeanConfigurationRequest
         return bean;
     }
 
-    public DefaultBeanConfigurationRequest setBean( Object bean )
-    {
+    public DefaultBeanConfigurationRequest setBean( Object bean ) {
+        Objects.requireNonNull(bean, "bean cannot be null");
         this.bean = bean;
         return this;
     }
@@ -61,8 +61,13 @@ public class DefaultBeanConfigurationRequest
         return configuration;
     }
 
-    public DefaultBeanConfigurationRequest setConfiguration( Object configuration )
-    {
+    public DefaultBeanConfigurationRequest setConfiguration( Model model, String pluginGroupId,
+                                                             String pluginArtifactId, String pluginExecutionId ) {
+        Objects.requireNonNull(pluginExecutionId, "pluginExecutionId cannot be null");
+        Objects.requireNonNull(pluginArtifactId, "pluginArtifactId cannot be null");
+        Objects.requireNonNull(pluginGroupId, "pluginGroupId cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
+        Objects.requireNonNull(configuration, "configuration cannot be null");
         this.configuration = configuration;
         return this;
     }
@@ -143,7 +148,7 @@ public class DefaultBeanConfigurationRequest
             }
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public ClassLoader getClassLoader()
@@ -151,8 +156,8 @@ public class DefaultBeanConfigurationRequest
         return classLoader;
     }
 
-    public DefaultBeanConfigurationRequest setClassLoader( ClassLoader classLoader )
-    {
+    public DefaultBeanConfigurationRequest setClassLoader( ClassLoader classLoader ) {
+        Objects.requireNonNull(classLoader, "classLoader cannot be null");
         this.classLoader = classLoader;
         return this;
     }
@@ -162,8 +167,8 @@ public class DefaultBeanConfigurationRequest
         return valuePreprocessor;
     }
 
-    public DefaultBeanConfigurationRequest setValuePreprocessor( BeanConfigurationValuePreprocessor valuePreprocessor )
-    {
+    public DefaultBeanConfigurationRequest setValuePreprocessor( BeanConfigurationValuePreprocessor valuePreprocessor ) {
+        Objects.requireNonNull(valuePreprocessor, "valuePreprocessor cannot be null");
         this.valuePreprocessor = valuePreprocessor;
         return this;
     }
@@ -173,8 +178,8 @@ public class DefaultBeanConfigurationRequest
         return pathTranslator;
     }
 
-    public DefaultBeanConfigurationRequest setPathTranslator( BeanConfigurationPathTranslator pathTranslator )
-    {
+    public DefaultBeanConfigurationRequest setPathTranslator( BeanConfigurationPathTranslator pathTranslator ) {
+        Objects.requireNonNull(pathTranslator, "pathTranslator cannot be null");
         this.pathTranslator = pathTranslator;
         return this;
     }

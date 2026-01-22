@@ -23,7 +23,7 @@ import org.apache.maven.artifact.Artifact;
 
 /**
  * @author <a href="mailto:jason@maven.org">Jason van Zyl</a>
- * @version $Id: ArtifactFilter.java 828793 2009-10-22 17:34:20Z bentmann $
+ * @version $Id$
  */
 public interface ArtifactFilter
 {

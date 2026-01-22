@@ -63,8 +63,8 @@ final class LocalSnapshotMetadata
         return metadata;
     }
 
-    public MavenMetadata setFile( File file )
-    {
+    public MavenMetadata setFile( File file ) {
+        Objects.requireNonNull(file, "file cannot be null");
         return new LocalSnapshotMetadata( artifact, file );
     }
 

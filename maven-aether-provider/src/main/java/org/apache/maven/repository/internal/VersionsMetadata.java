@@ -73,8 +73,8 @@ final class VersionsMetadata
         return artifact.getGroupId() + ':' + artifact.getArtifactId();
     }
 
-    public MavenMetadata setFile( File file )
-    {
+    public MavenMetadata setFile( File file ) {
+        Objects.requireNonNull(file, "file cannot be null");
         return new VersionsMetadata( artifact, file );
     }
 

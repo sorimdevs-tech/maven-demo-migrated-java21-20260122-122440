@@ -31,7 +31,7 @@ import java.io.File;
  *
  * @author jdcasey
  *         <p/>
- *         Created on Feb 2, 2005
+ *         Created on Feb 2, 2005 // TODO: Consider extracting as named constant
  */
 public interface ModelInterpolator
 {

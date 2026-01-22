@@ -30,7 +30,7 @@ import org.apache.maven.artifact.versioning.ArtifactVersion;
  * artifact.
  *
  * @author <a href="mailto:jason@maven.org">Jason van Zyl </a>
- * @version $Id: ArtifactMetadataSource.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 public interface ArtifactMetadataSource
 {

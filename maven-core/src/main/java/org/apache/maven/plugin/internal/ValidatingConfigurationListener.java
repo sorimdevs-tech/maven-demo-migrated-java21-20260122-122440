@@ -66,8 +66,10 @@ class ValidatingConfigurationListener
         return missingParameters.values();
     }
 
-    public void notifyFieldChangeUsingSetter( String fieldName, Object value, Object target )
-    {
+    public void notifyFieldChangeUsingSetter( String fieldName, Object value, Object target ) {
+        Objects.requireNonNull(target, "target cannot be null");
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(fieldName, "fieldName cannot be null");
         delegate.notifyFieldChangeUsingSetter( fieldName, value, target );
 
         if ( mojo == target )

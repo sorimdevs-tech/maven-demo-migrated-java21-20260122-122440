@@ -28,7 +28,7 @@ import org.apache.maven.project.inheritance.AbstractProjectInheritanceTestCase;
  * not clobbered by the same elements elsewhere in the lineage.
  *
  * @author Jason van Zyl
- * @version $Id: ProjectInheritanceTest.java 632468 2008-02-29 22:36:19Z jvanzyl $
+ * @version $Id$
  */
 public class ProjectInheritanceTest
     extends AbstractProjectInheritanceTestCase

@@ -43,11 +43,11 @@ public class DefaultRepositoryLayout
         return "default";
     }
 
-    public String pathOf( Artifact artifact )
-    {
+    public String pathOf( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         ArtifactHandler artifactHandler = artifact.getArtifactHandler();
 
-        StringBuilder path = new StringBuilder( 128 );
+        StringBuilder path = new StringBuilder( 128 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant );
 
         path.append( formatAsDirectory( artifact.getGroupId() ) ).append( PATH_SEPARATOR );
         path.append( artifact.getArtifactId() ).append( PATH_SEPARATOR );
@@ -67,8 +67,9 @@ public class DefaultRepositoryLayout
         return path.toString();
     }
 
-    public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository )
-    {
+    public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository ) {
+        Objects.requireNonNull(repository, "repository cannot be null");
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         return pathOfRepositoryMetadata( metadata, metadata.getLocalFilename( repository ) );
     }
 

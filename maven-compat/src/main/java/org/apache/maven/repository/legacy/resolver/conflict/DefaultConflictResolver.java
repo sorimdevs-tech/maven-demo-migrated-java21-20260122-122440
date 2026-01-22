@@ -25,7 +25,7 @@ import org.codehaus.plexus.component.annotations.Component;
  * The default conflict resolver that delegates to the nearest strategy.
  *
  * @author <a href="mailto:jason@maven.org">Jason van Zyl</a>
- * @version $Id: DefaultConflictResolver.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  * @see NearestConflictResolver
  * @deprecated As of 3.0, use a specific implementation instead, e.g. {@link NearestConflictResolver}
  */

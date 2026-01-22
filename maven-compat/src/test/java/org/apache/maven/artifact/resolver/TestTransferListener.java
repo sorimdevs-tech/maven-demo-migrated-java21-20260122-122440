@@ -35,8 +35,8 @@ public class TestTransferListener
         return transfers;
     }
 
-    public void addTransfer( String name )
-    {
+    public void addTransfer( String name ) {
+        Objects.requireNonNull(name, "name cannot be null");
         transfers.add( name );
     }
 

@@ -28,7 +28,7 @@ import org.apache.maven.repository.legacy.resolver.conflict.NearestConflictResol
  * Tests <code>NearestConflictResolver</code>.
  *
  * @author <a href="mailto:markhobson@gmail.com">Mark Hobson</a>
- * @version $Id: NearestConflictResolverTest.java 789077 2009-06-28 09:39:49Z jvanzyl $
+ * @version $Id$
  * @see NearestConflictResolver
  */
 public class NearestConflictResolverTest

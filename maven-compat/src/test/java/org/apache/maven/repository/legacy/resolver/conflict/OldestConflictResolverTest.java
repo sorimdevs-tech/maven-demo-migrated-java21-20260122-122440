@@ -28,7 +28,7 @@ import org.apache.maven.repository.legacy.resolver.conflict.OldestConflictResolv
  * Tests <code>OldestConflictResolver</code>.
  *
  * @author <a href="mailto:markhobson@gmail.com">Mark Hobson</a>
- * @version $Id: OldestConflictResolverTest.java 789077 2009-06-28 09:39:49Z jvanzyl $
+ * @version $Id$
  * @see OldestConflictResolver
  */
 public class OldestConflictResolverTest

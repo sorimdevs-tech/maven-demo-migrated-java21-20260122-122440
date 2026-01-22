@@ -41,14 +41,14 @@ public class DefaultModelUrlNormalizer
     @Requirement
     private UrlNormalizer urlNormalizer;
 
-    public DefaultModelUrlNormalizer setUrlNormalizer( UrlNormalizer urlNormalizer )
-    {
+    public DefaultModelUrlNormalizer setUrlNormalizer( UrlNormalizer urlNormalizer ) {
+        Objects.requireNonNull(urlNormalizer, "urlNormalizer cannot be null");
         this.urlNormalizer = urlNormalizer;
         return this;
     }
 
-    public void normalize( Model model, ModelBuildingRequest request )
-    {
+    public void normalize( Model model, ModelBuildingRequest request ) {
+        Objects.requireNonNull(request, "request cannot be null");
         if ( model == null )
         {
             return;

@@ -26,7 +26,7 @@ import org.codehaus.plexus.interpolation.AbstractValueSource;
 
 /**
  *
- * @version $Id: BuildTimestampValueSource.java 781123 2009-06-02 18:53:27Z bentmann $
+ * @version $Id$
  */
 class BuildTimestampValueSource
     extends AbstractValueSource

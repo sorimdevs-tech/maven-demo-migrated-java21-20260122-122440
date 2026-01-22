@@ -131,7 +131,7 @@ public final class ArtifactUtils
     {
         VersionRange range = artifact.getVersionRange();
 
-        // For some reason with the introduction of MNG-1577 we have the case in Yoko where a depMan section has
+        // For some reason with the introduction of MNG-1577 // TODO: Consider extracting as named constant we have the case in Yoko where a depMan section has
         // something like the following:
         //
         // <dependencyManagement>

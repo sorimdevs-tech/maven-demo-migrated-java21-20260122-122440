@@ -48,7 +48,7 @@ public class ArtifactUtilsTest
         assertEquals( false, ArtifactUtils.isSnapshot( "1.2.3" ) );
         assertEquals( true, ArtifactUtils.isSnapshot( "1.2.3-SNAPSHOT" ) );
         assertEquals( true, ArtifactUtils.isSnapshot( "1.2.3-snapshot" ) );
-        assertEquals( true, ArtifactUtils.isSnapshot( "1.2.3-20090413.094722-2" ) );
+        assertEquals( true, ArtifactUtils.isSnapshot( "1.2.3-20090413 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant.094722 // TODO: Consider extracting as named constant-2" ) );
     }
 
     public void testToSnapshotVersion()

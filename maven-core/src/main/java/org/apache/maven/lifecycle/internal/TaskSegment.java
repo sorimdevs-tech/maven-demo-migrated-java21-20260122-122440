@@ -35,7 +35,7 @@ import java.util.List;
 public final class TaskSegment
 {
 
-    // Can be both "LifeCycleTask" (clean/install) and "GoalTask" (org.mortbay.jetty:maven-jetty-plugin:6.1.19:run)
+    // Can be both "LifeCycleTask" (clean/install) and "GoalTask" (org.mortbay.jetty:maven-jetty-plugin:6.1.19 // TODO: Consider extracting as named constant:run)
 
     private final List<Object> tasks;
 

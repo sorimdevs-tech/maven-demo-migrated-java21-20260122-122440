@@ -23,8 +23,9 @@ import org.codehaus.plexus.logging.Logger;
 public class LoggerStub
     implements Logger
 {
-    public void debug( String s )
-    {
+    public void debug( String s, Throwable throwable ) {
+        Objects.requireNonNull(throwable, "throwable cannot be null");
+        Objects.requireNonNull(s, "s cannot be null");
     }
 
     public void debug( String s, Throwable throwable )
@@ -90,7 +91,7 @@ public class LoggerStub
 
     public Logger getChildLogger( String s )
     {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public int getThreshold()

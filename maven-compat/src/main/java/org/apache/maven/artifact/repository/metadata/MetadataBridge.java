@@ -99,11 +99,11 @@ public final class MetadataBridge
 
     public File getFile()
     {
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
-    public MetadataBridge setFile( File file )
-    {
+    public MetadataBridge setFile( File file ) {
+        Objects.requireNonNull(file, "file cannot be null");
         return this;
     }
 
@@ -147,8 +147,9 @@ public final class MetadataBridge
         }
 
         @Override
-        public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository )
-        {
+        public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository ) {
+        Objects.requireNonNull(repository, "repository cannot be null");
+        Objects.requireNonNull(metadata, "metadata cannot be null");
             return metadataFile.getName();
         }
 

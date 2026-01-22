@@ -23,7 +23,7 @@ package org.apache.maven;
  * One or more builds failed.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: BuildFailureException.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 public class BuildFailureException
     extends Exception

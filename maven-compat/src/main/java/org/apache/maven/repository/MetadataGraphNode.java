@@ -26,7 +26,7 @@ import java.util.List;
  * MetadataGraph node - as it's a directed graph - holds adjacency lists for incident and exident nodes
  *
  * @author Oleg Gusakov
- * @version $Id: MetadataGraphNode.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  *
  */
 public class MetadataGraphNode
@@ -52,8 +52,8 @@ public class MetadataGraphNode
         this.metadata = metadata;
     }
 
-    public MetadataGraphNode addIncident( MetadataGraphNode node )
-    {
+    public MetadataGraphNode addIncident( MetadataGraphNode node ) {
+        Objects.requireNonNull(node, "node cannot be null");
         inNodes.add( node );
         return this;
     }

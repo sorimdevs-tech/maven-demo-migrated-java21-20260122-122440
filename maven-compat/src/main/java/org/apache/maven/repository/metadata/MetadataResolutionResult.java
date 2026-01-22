@@ -55,8 +55,8 @@ public class MetadataResolutionResult
         return treeRoot;
     }
     //----------------------------------------------------------------------------
-    public void setTree( MetadataTreeNode root )
-    {
+    public void setTree( MetadataTreeNode root ) {
+        Objects.requireNonNull(root, "root cannot be null");
         this.treeRoot = root;
     }
 
@@ -78,12 +78,12 @@ public class MetadataResolutionResult
     {
         if ( treeRoot == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         if ( conflictResolver == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return conflictResolver.resolveConflicts( getGraph(), scope );
@@ -94,17 +94,17 @@ public class MetadataResolutionResult
     {
         if ( requestType == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         if ( treeRoot == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         if ( conflictResolver == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         if ( requestType.equals( MetadataResolutionRequestTypeEnum.classpathCompile ) )
@@ -135,7 +135,7 @@ public class MetadataResolutionResult
         {
             return new MetadataGraph( getTree(), true, true );
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
     //----------------------------------------------------------------------------
     public ClasspathContainer getClasspath( ArtifactScopeEnum scope )
@@ -143,13 +143,13 @@ public class MetadataResolutionResult
     {
         if ( classpathTransformation == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         MetadataGraph dirtyGraph = getGraph();
         if ( dirtyGraph == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return classpathTransformation.transform( dirtyGraph, scope, false );
@@ -162,7 +162,7 @@ public class MetadataResolutionResult
         ClasspathContainer cpc = getClasspath( scope );
         if ( cpc == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         return cpc.getClasspathAsTree();

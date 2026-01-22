@@ -45,8 +45,8 @@ public class DefaultSettingsDecrypter
     @Requirement( hint = "maven" )
     private SecDispatcher securityDispatcher;
 
-    public SettingsDecryptionResult decrypt( SettingsDecryptionRequest request )
-    {
+    public SettingsDecryptionResult decrypt( SettingsDecryptionRequest request ) {
+        Objects.requireNonNull(request, "request cannot be null");
         List<SettingsProblem> problems = new ArrayList<SettingsProblem>();
 
         List<Server> servers = new ArrayList<Server>();

@@ -36,8 +36,8 @@ public class DefaultLog
         this.logger = logger;
     }
 
-    public void debug( CharSequence content )
-    {
+    public void debug( CharSequence content, Throwable error ) {
+        Objects.requireNonNull(error, "error cannot be null");
         logger.debug( toString( content ) );
     }
 

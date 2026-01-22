@@ -23,7 +23,7 @@ package org.apache.maven.artifact.versioning;
  * Occurs when a version is invalid.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: InvalidVersionSpecificationException.java 828793 2009-10-22 17:34:20Z bentmann $
+ * @version $Id$
  */
 public class InvalidVersionSpecificationException
     extends Exception

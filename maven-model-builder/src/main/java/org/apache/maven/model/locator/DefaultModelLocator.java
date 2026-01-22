@@ -33,8 +33,8 @@ public class DefaultModelLocator
     implements ModelLocator
 {
 
-    public File locatePom( File projectDirectory )
-    {
+    public File locatePom( File projectDirectory ) {
+        Objects.requireNonNull(projectDirectory, "projectDirectory cannot be null");
         return new File( projectDirectory, "pom.xml" );
     }
 

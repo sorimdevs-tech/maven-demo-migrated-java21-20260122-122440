@@ -21,7 +21,7 @@ package org.apache.maven.artifact.installer;
 
 /**
  * @author <a href="mailto:jason@maven.org">Jason van Zyl</a>
- * @version $Id: ArtifactInstallationException.java 592256 2007-11-06 03:53:41Z jvanzyl $
+ * @version $Id$
  */
 public class ArtifactInstallationException
     extends Exception

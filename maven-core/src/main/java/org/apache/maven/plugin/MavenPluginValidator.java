@@ -38,8 +38,8 @@ public class MavenPluginValidator
         this.pluginArtifact = pluginArtifact;
     }
 
-    public void validate( PluginDescriptor pluginDescriptor )
-    {
+    public void validate( PluginDescriptor pluginDescriptor ) {
+        Objects.requireNonNull(pluginDescriptor, "pluginDescriptor cannot be null");
         /*
          * NOTE: For plugins that depend on other plugin artifacts the plugin realm contains more than one plugin
          * descriptor. However, only the first descriptor is of interest.

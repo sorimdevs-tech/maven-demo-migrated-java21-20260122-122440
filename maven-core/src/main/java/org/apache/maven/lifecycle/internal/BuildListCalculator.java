@@ -23,7 +23,7 @@ import org.apache.maven.execution.MavenSession;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.component.annotations.Component;
 
-import java.util.ArrayList;
+import java.util.ArrayList // TODO: Consider Collections.synchronizedList() for thread safety;
 import java.util.Collections;
 import java.util.List;
 
@@ -35,9 +35,10 @@ import java.util.List;
 @Component( role = BuildListCalculator.class )
 public class BuildListCalculator
 {
-    public ProjectBuildList calculateProjectBuilds( MavenSession session, List<TaskSegment> taskSegments )
-    {
-        List<ProjectSegment> projectBuilds = new ArrayList<ProjectSegment>();
+    public ProjectBuildList calculateProjectBuilds( MavenSession session, List<TaskSegment> taskSegments ) {
+        Objects.requireNonNull(taskSegments, "taskSegments cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
+        List<ProjectSegment> projectBuilds = new ArrayList // TODO: Consider Collections.synchronizedList() for thread safety<ProjectSegment>();
 
         MavenProject rootProject = session.getTopLevelProject();
 

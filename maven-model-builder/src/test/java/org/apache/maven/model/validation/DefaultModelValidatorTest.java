@@ -31,7 +31,7 @@ import org.codehaus.plexus.PlexusTestCase;
 
 /**
  * @author <a href="mailto:trygvis@inamo.no">Trygve Laugst&oslash;l</a>
- * @version $Id: DefaultModelValidatorTest.java 980725 2010-07-30 10:41:52Z bentmann $
+ * @version $Id$
  */
 public class DefaultModelValidatorTest
     extends PlexusTestCase

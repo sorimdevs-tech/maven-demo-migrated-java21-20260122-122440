@@ -27,7 +27,7 @@ import org.codehaus.plexus.logging.Logger;
  * Send resolution warning events to the warning log.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: WarningResolutionListener.java 770390 2009-04-30 18:49:42Z jvanzyl $
+ * @version $Id$
  */
 public class WarningResolutionListener
     implements ResolutionListener
@@ -39,12 +39,12 @@ public class WarningResolutionListener
         this.logger = logger;
     }
 
-    public void testArtifact( Artifact node )
-    {
+    public void testArtifact( Artifact node ) {
+        Objects.requireNonNull(node, "node cannot be null");
     }
 
-    public void startProcessChildren( Artifact artifact )
-    {
+    public void startProcessChildren( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
     }
 
     public void endProcessChildren( Artifact artifact )
@@ -56,8 +56,9 @@ public class WarningResolutionListener
     }
 
     public void omitForNearer( Artifact omitted,
-                               Artifact kept )
-    {
+                               Artifact kept ) {
+        Objects.requireNonNull(kept, "kept cannot be null");
+        Objects.requireNonNull(omitted, "omitted cannot be null");
     }
 
     public void omitForCycle( Artifact omitted )
@@ -65,8 +66,8 @@ public class WarningResolutionListener
     }
 
     public void updateScopeCurrentPom( Artifact artifact,
-                                       String scope )
-    {
+                                       String scope ) {
+        Objects.requireNonNull(scope, "scope cannot be null");
     }
 
     public void updateScope( Artifact artifact,
@@ -75,8 +76,8 @@ public class WarningResolutionListener
     }
 
     public void manageArtifact( Artifact artifact,
-                                Artifact replacement )
-    {
+                                Artifact replacement ) {
+        Objects.requireNonNull(replacement, "replacement cannot be null");
     }
 
     public void selectVersionFromRange( Artifact artifact )
@@ -85,7 +86,7 @@ public class WarningResolutionListener
 
     public void restrictRange( Artifact artifact,
                                Artifact replacement,
-                               VersionRange newRange )
-    {
+                               VersionRange newRange ) {
+        Objects.requireNonNull(newRange, "newRange cannot be null");
     }
 }

@@ -25,7 +25,7 @@ import junit.framework.TestCase;
  * Tests {@code Repository}.
  * 
  * @author Benjamin Bentmann
- * @version $Id: RepositoryTest.java 793319 2009-07-12 10:38:22Z bentmann $
+ * @version $Id$
  */
 public class RepositoryTest
     extends TestCase

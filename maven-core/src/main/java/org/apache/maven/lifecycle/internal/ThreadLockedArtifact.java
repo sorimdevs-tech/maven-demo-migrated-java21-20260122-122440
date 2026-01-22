@@ -71,8 +71,8 @@ class ThreadLockedArtifact
         return real.getVersion();
     }
 
-    public void setVersion( String version )
-    {
+    public void setVersion( String version ) {
+        Objects.requireNonNull(version, "version cannot be null");
         real.setVersion( version );
     }
 
@@ -127,8 +127,8 @@ class ThreadLockedArtifact
         return !dontNeedLock;
     }
 
-    public void setFile( File destination )
-    {
+    public void setFile( File destination ) {
+        Objects.requireNonNull(destination, "destination cannot be null");
         if ( destination != null && destination.exists() && destination.isFile() )
         {
             artifactLocked.countDown();
@@ -141,8 +141,8 @@ class ThreadLockedArtifact
         return real.getBaseVersion();
     }
 
-    public void setBaseVersion( String baseVersion )
-    {
+    public void setBaseVersion( String baseVersion ) {
+        Objects.requireNonNull(baseVersion, "baseVersion cannot be null");
         real.setBaseVersion( baseVersion );
     }
 
@@ -156,8 +156,8 @@ class ThreadLockedArtifact
         return real.getDependencyConflictId();
     }
 
-    public void addMetadata( ArtifactMetadata metadata )
-    {
+    public void addMetadata( ArtifactMetadata metadata ) {
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         real.addMetadata( metadata );
     }
 
@@ -166,8 +166,8 @@ class ThreadLockedArtifact
         return real.getMetadataList();
     }
 
-    public void setRepository( ArtifactRepository remoteRepository )
-    {
+    public void setRepository( ArtifactRepository remoteRepository ) {
+        Objects.requireNonNull(remoteRepository, "remoteRepository cannot be null");
         real.setRepository( remoteRepository );
     }
 
@@ -176,8 +176,8 @@ class ThreadLockedArtifact
         return real.getRepository();
     }
 
-    public void updateVersion( String version, ArtifactRepository localRepository )
-    {
+    public void updateVersion( String version, ArtifactRepository localRepository ) {
+        Objects.requireNonNull(localRepository, "localRepository cannot be null");
         real.updateVersion( version, localRepository );
     }
 
@@ -186,8 +186,8 @@ class ThreadLockedArtifact
         return real.getDownloadUrl();
     }
 
-    public void setDownloadUrl( String downloadUrl )
-    {
+    public void setDownloadUrl( String downloadUrl ) {
+        Objects.requireNonNull(downloadUrl, "downloadUrl cannot be null");
         real.setDownloadUrl( downloadUrl );
     }
 
@@ -196,8 +196,8 @@ class ThreadLockedArtifact
         return real.getDependencyFilter();
     }
 
-    public void setDependencyFilter( ArtifactFilter artifactFilter )
-    {
+    public void setDependencyFilter( ArtifactFilter artifactFilter ) {
+        Objects.requireNonNull(artifactFilter, "artifactFilter cannot be null");
         real.setDependencyFilter( artifactFilter );
     }
 
@@ -211,13 +211,13 @@ class ThreadLockedArtifact
         return real.getDependencyTrail();
     }
 
-    public void setDependencyTrail( List<String> dependencyTrail )
-    {
+    public void setDependencyTrail( List<String> dependencyTrail ) {
+        Objects.requireNonNull(dependencyTrail, "dependencyTrail cannot be null");
         real.setDependencyTrail( dependencyTrail );
     }
 
-    public void setScope( String scope )
-    {
+    public void setScope( String scope ) {
+        Objects.requireNonNull(scope, "scope cannot be null");
         real.setScope( scope );
     }
 
@@ -226,8 +226,8 @@ class ThreadLockedArtifact
         return real.getVersionRange();
     }
 
-    public void setVersionRange( VersionRange newRange )
-    {
+    public void setVersionRange( VersionRange newRange ) {
+        Objects.requireNonNull(newRange, "newRange cannot be null");
         real.setVersionRange( newRange );
     }
 
@@ -236,13 +236,13 @@ class ThreadLockedArtifact
         real.selectVersion( version );
     }
 
-    public void setGroupId( String groupId )
-    {
+    public void setGroupId( String groupId ) {
+        Objects.requireNonNull(groupId, "groupId cannot be null");
         real.setGroupId( groupId );
     }
 
-    public void setArtifactId( String artifactId )
-    {
+    public void setArtifactId( String artifactId ) {
+        Objects.requireNonNull(artifactId, "artifactId cannot be null");
         real.setArtifactId( artifactId );
     }
 
@@ -266,8 +266,8 @@ class ThreadLockedArtifact
         real.setResolvedVersion( version );
     }
 
-    public void setArtifactHandler( ArtifactHandler handler )
-    {
+    public void setArtifactHandler( ArtifactHandler handler ) {
+        Objects.requireNonNull(handler, "handler cannot be null");
         real.setArtifactHandler( handler );
     }
 
@@ -286,8 +286,8 @@ class ThreadLockedArtifact
         return real.getAvailableVersions();
     }
 
-    public void setAvailableVersions( List<ArtifactVersion> versions )
-    {
+    public void setAvailableVersions( List<ArtifactVersion> versions ) {
+        Objects.requireNonNull(versions, "versions cannot be null");
         real.setAvailableVersions( versions );
     }
 
@@ -313,8 +313,8 @@ class ThreadLockedArtifact
         return real.isSelectedVersionKnown();
     }
 
-    public int compareTo( Artifact o )
-    {
+    public int compareTo( Artifact o ) {
+        Objects.requireNonNull(o, "o cannot be null");
         return real.compareTo( o );
     }
 }

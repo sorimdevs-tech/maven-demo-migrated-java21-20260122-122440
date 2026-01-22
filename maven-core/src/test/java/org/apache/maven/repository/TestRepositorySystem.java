@@ -68,8 +68,13 @@ public class TestRepositorySystem
                                             new ArtifactRepositoryPolicy(), new ArtifactRepositoryPolicy() );
     }
 
-    public Artifact createArtifact( String groupId, String artifactId, String version, String packaging )
-    {
+    public Artifact createArtifact( String groupId, String artifactId, String version, String scope, String type ) {
+        Objects.requireNonNull(type, "type cannot be null");
+        Objects.requireNonNull(scope, "scope cannot be null");
+        Objects.requireNonNull(packaging, "packaging cannot be null");
+        Objects.requireNonNull(version, "version cannot be null");
+        Objects.requireNonNull(artifactId, "artifactId cannot be null");
+        Objects.requireNonNull(groupId, "groupId cannot be null");
         return createArtifact( groupId, artifactId, version, null, packaging );
     }
 
@@ -81,14 +86,18 @@ public class TestRepositorySystem
     public ArtifactRepository createArtifactRepository( String id, String url,
                                                         ArtifactRepositoryLayout repositoryLayout,
                                                         ArtifactRepositoryPolicy snapshots,
-                                                        ArtifactRepositoryPolicy releases )
-    {
+                                                        ArtifactRepositoryPolicy releases ) {
+        Objects.requireNonNull(releases, "releases cannot be null");
+        Objects.requireNonNull(snapshots, "snapshots cannot be null");
+        Objects.requireNonNull(repositoryLayout, "repositoryLayout cannot be null");
+        Objects.requireNonNull(url, "url cannot be null");
+        Objects.requireNonNull(id, "id cannot be null");
         return new MavenArtifactRepository( id, url, repositoryLayout, snapshots, releases );
     }
 
     public Artifact createArtifactWithClassifier( String groupId, String artifactId, String version, String type,
-                                                  String classifier )
-    {
+                                                  String classifier ) {
+        Objects.requireNonNull(classifier, "classifier cannot be null");
         return new DefaultArtifact( groupId, artifactId, version, null, type, classifier,
                                     new TestArtifactHandler( type ) );
     }
@@ -108,8 +117,8 @@ public class TestRepositorySystem
                                             new ArtifactRepositoryPolicy() );
     }
 
-    public Artifact createDependencyArtifact( Dependency dependency )
-    {
+    public Artifact createDependencyArtifact( Dependency dependency ) {
+        Objects.requireNonNull(dependency, "dependency cannot be null");
         Artifact artifact =
             new DefaultArtifact( dependency.getGroupId(), dependency.getArtifactId(), dependency.getVersion(),
                                  dependency.getScope(), dependency.getType(), dependency.getClassifier(),
@@ -132,8 +141,8 @@ public class TestRepositorySystem
                                             new ArtifactRepositoryPolicy() );
     }
 
-    public Artifact createPluginArtifact( Plugin plugin )
-    {
+    public Artifact createPluginArtifact( Plugin plugin ) {
+        Objects.requireNonNull(plugin, "plugin cannot be null");
         return new DefaultArtifact( plugin.getGroupId(), plugin.getArtifactId(), plugin.getVersion(), null,
                                     "maven-plugin", null, new TestArtifactHandler( "maven-plugin", "jar" ) );
     }
@@ -148,21 +157,22 @@ public class TestRepositorySystem
         return repositories;
     }
 
-    public Mirror getMirror( ArtifactRepository repository, List<Mirror> mirrors )
-    {
-        return null;
+    public Mirror getMirror( ArtifactRepository repository, List<Mirror> mirrors ) {
+        Objects.requireNonNull(mirrors, "mirrors cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
-    public void injectAuthentication( List<ArtifactRepository> repositories, List<Server> servers )
-    {
+    public void injectAuthentication( List<ArtifactRepository> repositories, List<Server> servers ) {
+        Objects.requireNonNull(servers, "servers cannot be null");
+        Objects.requireNonNull(repositories, "repositories cannot be null");
     }
 
-    public void injectMirror( List<ArtifactRepository> repositories, List<Mirror> mirrors )
-    {
+    public void injectMirror( RepositorySystemSession session, List<ArtifactRepository> repositories ) {
+        Objects.requireNonNull(session, "session cannot be null");
     }
 
-    public void injectProxy( List<ArtifactRepository> repositories, List<Proxy> proxies )
-    {
+    public void injectProxy( List<ArtifactRepository> repositories, List<Proxy> proxies ) {
+        Objects.requireNonNull(proxies, "proxies cannot be null");
     }
 
     public void publish( ArtifactRepository repository, File source, String remotePath,
@@ -173,8 +183,8 @@ public class TestRepositorySystem
 
     }
 
-    public ArtifactResolutionResult resolve( ArtifactResolutionRequest request )
-    {
+    public ArtifactResolutionResult resolve( ArtifactResolutionRequest request ) {
+        Objects.requireNonNull(request, "request cannot be null");
         ArtifactResolutionResult result = new ArtifactResolutionResult();
 
         if ( request.isResolveRoot() )

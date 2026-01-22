@@ -13,7 +13,7 @@ import org.codehaus.plexus.PlexusTestCase;
  *
  * @author <a href="mailto:oleg@codehaus.org">Oleg Gusakov</a>
  * 
- * @version $Id: DefaultClasspathTransformationTest.java 789077 2009-06-28 09:39:49Z jvanzyl $
+ * @version $Id$
  */
 
 public class DefaultClasspathTransformationTest

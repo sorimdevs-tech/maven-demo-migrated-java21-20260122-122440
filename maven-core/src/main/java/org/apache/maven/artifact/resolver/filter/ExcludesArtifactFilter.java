@@ -27,7 +27,7 @@ import org.apache.maven.artifact.Artifact;
  * Filter to exclude from a list of artifact patterns.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: ExcludesArtifactFilter.java 829934 2009-10-26 20:16:00Z bentmann $
+ * @version $Id$
  * @todo I think this is equiv. to exclusion set filter in maven-core
  */
 public class ExcludesArtifactFilter
@@ -38,8 +38,8 @@ public class ExcludesArtifactFilter
         super( patterns );
     }
 
-    public boolean include( Artifact artifact )
-    {
+    public boolean include( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         return !super.include( artifact );
     }
 }

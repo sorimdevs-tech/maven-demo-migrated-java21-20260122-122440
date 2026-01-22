@@ -21,7 +21,7 @@ package org.apache.maven.artifact.deployer;
 
 /**
  * @author Jason van Zyl
- * @version $Id: ArtifactDeploymentException.java 593854 2007-11-11 08:03:46Z jvanzyl $
+ * @version $Id$
  */
 public class ArtifactDeploymentException
     extends Exception

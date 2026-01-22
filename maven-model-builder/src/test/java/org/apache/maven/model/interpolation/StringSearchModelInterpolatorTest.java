@@ -36,7 +36,7 @@ import java.util.concurrent.FutureTask;
 /**
  * @author jdcasey
  * @author Benjamin Bentmann
- * @version $Id: StringSearchModelInterpolatorTest.java 1000601 2010-09-23 20:05:09Z bentmann $
+ * @version $Id$
  */
 public class StringSearchModelInterpolatorTest
     extends AbstractModelInterpolatorTest 

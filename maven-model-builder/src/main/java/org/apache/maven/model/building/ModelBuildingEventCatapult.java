@@ -38,8 +38,9 @@ interface ModelBuildingEventCatapult
 
     final ModelBuildingEventCatapult BUILD_EXTENSIONS_ASSEMBLED = new ModelBuildingEventCatapult()
     {
-        public void fire( ModelBuildingListener listener, ModelBuildingEvent event )
-        {
+        public void fire( ModelBuildingListener listener, ModelBuildingEvent event ) {
+        Objects.requireNonNull(event, "event cannot be null");
+        Objects.requireNonNull(listener, "listener cannot be null");
             listener.buildExtensionsAssembled( event );
         }
     };

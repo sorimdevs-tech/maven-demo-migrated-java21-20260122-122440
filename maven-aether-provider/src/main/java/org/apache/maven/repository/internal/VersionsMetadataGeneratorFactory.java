@@ -34,8 +34,9 @@ public class VersionsMetadataGeneratorFactory
     implements MetadataGeneratorFactory
 {
 
-    public MetadataGenerator newInstance( RepositorySystemSession session, InstallRequest request )
-    {
+    public MetadataGenerator newInstance( RepositorySystemSession session, InstallRequest request ) {
+        Objects.requireNonNull(request, "request cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
         return new VersionsMetadataGenerator( session, request );
     }
 

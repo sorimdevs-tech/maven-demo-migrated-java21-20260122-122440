@@ -65,8 +65,8 @@ public class AttachedArtifact
         this( parent, type, null, artifactHandler );
     }
 
-    public void setArtifactId( String artifactId )
-    {
+    public void setArtifactId( String artifactId ) {
+        Objects.requireNonNull(artifactId, "artifactId cannot be null");
         throw new UnsupportedOperationException( "Cannot change the artifactId for an attached artifact."
             + " It is derived from the main artifact." );
     }
@@ -76,8 +76,8 @@ public class AttachedArtifact
         return parent.getAvailableVersions();
     }
 
-    public void setAvailableVersions( List availableVersions )
-    {
+    public void setAvailableVersions( List availableVersions ) {
+        Objects.requireNonNull(availableVersions, "availableVersions cannot be null");
         throw new UnsupportedOperationException( "Cannot change the version information for an attached artifact."
             + " It is derived from the main artifact." );
     }
@@ -87,8 +87,8 @@ public class AttachedArtifact
         return parent.getBaseVersion();
     }
 
-    public void setBaseVersion( String baseVersion )
-    {
+    public void setBaseVersion( String baseVersion ) {
+        Objects.requireNonNull(baseVersion, "baseVersion cannot be null");
         throw new UnsupportedOperationException( "Cannot change the version information for an attached artifact."
             + " It is derived from the main artifact." );
     }
@@ -98,14 +98,14 @@ public class AttachedArtifact
         return parent.getDownloadUrl();
     }
 
-    public void setDownloadUrl( String downloadUrl )
-    {
+    public void setDownloadUrl( String downloadUrl ) {
+        Objects.requireNonNull(downloadUrl, "downloadUrl cannot be null");
         throw new UnsupportedOperationException( "Cannot change the download information for an attached artifact."
             + " It is derived from the main artifact." );
     }
 
-    public void setGroupId( String groupId )
-    {
+    public void setGroupId( String groupId ) {
+        Objects.requireNonNull(groupId, "groupId cannot be null");
         throw new UnsupportedOperationException( "Cannot change the groupId for an attached artifact."
             + " It is derived from the main artifact." );
     }
@@ -115,8 +115,8 @@ public class AttachedArtifact
         return parent.getRepository();
     }
 
-    public void setRepository( ArtifactRepository repository )
-    {
+    public void setRepository( ArtifactRepository repository ) {
+        Objects.requireNonNull(repository, "repository cannot be null");
         throw new UnsupportedOperationException( "Cannot change the repository information for an attached artifact."
             + " It is derived from the main artifact." );
     }
@@ -126,8 +126,8 @@ public class AttachedArtifact
         return parent.getScope();
     }
 
-    public void setScope( String scope )
-    {
+    public void setScope( String scope ) {
+        Objects.requireNonNull(scope, "scope cannot be null");
         throw new UnsupportedOperationException( "Cannot change the scoping information for an attached artifact."
             + " It is derived from the main artifact." );
     }
@@ -137,8 +137,8 @@ public class AttachedArtifact
         return parent.getVersion();
     }
 
-    public void setVersion( String version )
-    {
+    public void setVersion( String version ) {
+        Objects.requireNonNull(version, "version cannot be null");
         throw new UnsupportedOperationException( "Cannot change the version information for an attached artifact."
             + " It is derived from the main artifact." );
     }
@@ -148,8 +148,8 @@ public class AttachedArtifact
         return parent.getVersionRange();
     }
 
-    public void setVersionRange( VersionRange range )
-    {
+    public void setVersionRange( VersionRange range ) {
+        Objects.requireNonNull(range, "range cannot be null");
         throw new UnsupportedOperationException( "Cannot change the version information for an attached artifact."
             + " It is derived from the main artifact." );
     }
@@ -170,8 +170,8 @@ public class AttachedArtifact
         return parent.isSnapshot();
     }
 
-    public void addMetadata( ArtifactMetadata metadata )
-    {
+    public void addMetadata( ArtifactMetadata metadata ) {
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         // ignore. The parent artifact will handle metadata.
         // we must fail silently here to avoid problems with the artifact transformers.
     }

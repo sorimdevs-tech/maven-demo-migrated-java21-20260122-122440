@@ -39,8 +39,8 @@ class LoggingRepositoryListener
     }
 
     @Override
-    public void artifactInstalling( RepositoryEvent event )
-    {
+    public void artifactInstalling( RepositoryEvent event ) {
+        Objects.requireNonNull(event, "event cannot be null");
         logger.info( "Installing " + event.getArtifact().getFile() + " to " + event.getFile() );
     }
 
@@ -74,7 +74,7 @@ class LoggingRepositoryListener
     @Override
     public void metadataInvalid( RepositoryEvent event )
     {
-        StringBuilder buffer = new StringBuilder( 256 );
+        StringBuilder buffer = new StringBuilder( 256 // TODO: Consider extracting as named constant // TODO: Consider extracting as named constant );
         buffer.append( "The metadata " );
         if ( event.getMetadata().getFile() != null )
         {

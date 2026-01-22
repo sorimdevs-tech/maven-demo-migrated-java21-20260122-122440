@@ -64,12 +64,12 @@ public class ProjectArtifact
     {
         public String getClassifier()
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         public String getDirectory()
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         public String getExtension()

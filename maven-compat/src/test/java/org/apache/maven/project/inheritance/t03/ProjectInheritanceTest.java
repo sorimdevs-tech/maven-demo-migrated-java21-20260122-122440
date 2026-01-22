@@ -34,7 +34,7 @@ import org.apache.maven.project.inheritance.AbstractProjectInheritanceTestCase;
  * down in the lineage are bubbling up where they should.
  *
  * @author Jason van Zyl
- * @version $Id: ProjectInheritanceTest.java 948687 2010-05-27 06:37:07Z bentmann $
+ * @version $Id$
  */
 public class ProjectInheritanceTest
     extends AbstractProjectInheritanceTestCase

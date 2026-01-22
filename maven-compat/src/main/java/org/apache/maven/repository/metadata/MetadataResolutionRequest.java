@@ -50,8 +50,8 @@ public class MetadataResolutionRequest
         return query;
     }
 
-    public void setQuery( ArtifactMetadata query )
-    {
+    public void setQuery( ArtifactMetadata query ) {
+        Objects.requireNonNull(query, "query cannot be null");
         this.query = query;
     }
 
@@ -60,8 +60,8 @@ public class MetadataResolutionRequest
         return localRepository;
     }
 
-    public void setLocalRepository( ArtifactRepository localRepository )
-    {
+    public void setLocalRepository( ArtifactRepository localRepository ) {
+        Objects.requireNonNull(localRepository, "localRepository cannot be null");
         this.localRepository = localRepository;
     }
 
@@ -70,8 +70,8 @@ public class MetadataResolutionRequest
         return remoteRepositories;
     }
 
-    public void setRemoteRepositories( List<ArtifactRepository> remoteRepositories )
-    {
+    public void setRemoteRepositories( List<ArtifactRepository> remoteRepositories ) {
+        Objects.requireNonNull(remoteRepositories, "remoteRepositories cannot be null");
         this.remoteRepositories = remoteRepositories;
     }
     //--------------------------------------------------------------------

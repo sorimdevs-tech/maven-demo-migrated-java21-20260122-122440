@@ -31,8 +31,8 @@ public class TestPlugin
         return log;
     }
 
-    public void setLog( Log log )
-    {
+    public void setLog( Log log ) {
+        Objects.requireNonNull(log, "log cannot be null");
         this.log = log;
     }
 

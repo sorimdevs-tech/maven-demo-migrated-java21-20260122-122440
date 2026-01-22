@@ -108,8 +108,8 @@ public class DefaultBeanConfiguratorTest
 
         BeanConfigurationPathTranslator translator = new BeanConfigurationPathTranslator()
         {
-            public File translatePath( File path )
-            {
+            public File translatePath( File path ) {
+        Objects.requireNonNull(path, "path cannot be null");
                 return new File( "base", path.getPath() ).getAbsoluteFile();
             }
         };

@@ -50,7 +50,7 @@ import java.util.Properties;
  * Use a regular expression search to find and resolve expressions within the POM.
  *
  * @author jdcasey Created on Feb 3, 2005
- * @version $Id: AbstractStringBasedModelInterpolator.java 949708 2010-05-31 10:24:20Z bentmann $
+ * @version $Id$
  */
 public abstract class AbstractStringBasedModelInterpolator
     implements ModelInterpolator

@@ -107,8 +107,8 @@ public class DefaultRepositoryRequest
         return localRepository;
     }
 
-    public DefaultRepositoryRequest setLocalRepository( ArtifactRepository localRepository )
-    {
+    public DefaultRepositoryRequest setLocalRepository( ArtifactRepository localRepository ) {
+        Objects.requireNonNull(localRepository, "localRepository cannot be null");
         this.localRepository = localRepository;
 
         return this;

@@ -233,8 +233,10 @@ public class DefaultModelBuilderFactory
         implements LifecycleBindingsInjector
     {
 
-        public void injectLifecycleBindings( Model model, ModelBuildingRequest request, ModelProblemCollector problems )
-        {
+        public void injectLifecycleBindings( Model model, ModelBuildingRequest request, ModelProblemCollector problems ) {
+        Objects.requireNonNull(problems, "problems cannot be null");
+        Objects.requireNonNull(request, "request cannot be null");
+        Objects.requireNonNull(model, "model cannot be null");
         }
 
     }

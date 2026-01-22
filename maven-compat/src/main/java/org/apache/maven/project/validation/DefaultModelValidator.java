@@ -31,7 +31,7 @@ import org.codehaus.plexus.component.annotations.Requirement;
 
 /**
  * @author <a href="mailto:trygvis@inamo.no">Trygve Laugst&oslash;l</a>
- * @version $Id: DefaultModelValidator.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 @Component( role = ModelValidator.class )
 @Deprecated
@@ -42,8 +42,8 @@ public class DefaultModelValidator
     @Requirement
     private org.apache.maven.model.validation.ModelValidator modelValidator;
 
-    public ModelValidationResult validate( Model model )
-    {
+    public ModelValidationResult validate( Model model ) {
+        Objects.requireNonNull(model, "model cannot be null");
         ModelValidationResult result = new ModelValidationResult();
 
         ModelBuildingRequest request =
@@ -67,8 +67,11 @@ public class DefaultModelValidator
             this.result = result;
         }
 
-        public void add( Severity severity, String message, InputLocation location, Exception cause )
-        {
+        public void add( Severity severity, String message, InputLocation location, Exception cause ) {
+        Objects.requireNonNull(cause, "cause cannot be null");
+        Objects.requireNonNull(location, "location cannot be null");
+        Objects.requireNonNull(message, "message cannot be null");
+        Objects.requireNonNull(severity, "severity cannot be null");
             if ( !ModelProblem.Severity.WARNING.equals( severity ) )
             {
                 result.addMessage( message );

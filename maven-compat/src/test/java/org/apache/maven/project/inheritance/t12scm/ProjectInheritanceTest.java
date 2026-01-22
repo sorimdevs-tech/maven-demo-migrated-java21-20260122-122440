@@ -28,7 +28,7 @@ import org.apache.maven.project.inheritance.AbstractProjectInheritanceTestCase;
  * Verifies SCM inheritance uses modules statement from parent.
  *
  * @author jdcasey
- * @version $Id: ProjectInheritanceTest.java 770390 2009-04-30 18:49:42Z jvanzyl $
+ * @version $Id$
  */
 public class ProjectInheritanceTest
     extends AbstractProjectInheritanceTestCase
@@ -57,16 +57,16 @@ public class ProjectInheritanceTest
         MavenProject project0 = getProject( pom0 );
         MavenProject project1 = getProject( pom1 );
 
-        System.out.println( "\n\n" );
-        System.out.println( "Parent SCM URL is: " + project0.getScm().getUrl() );
-        System.out.println( "Child SCM URL is: " + project1.getScm().getUrl() );
-        System.out.println();
-        System.out.println( "Parent SCM connection is: " + project0.getScm().getConnection() );
-        System.out.println( "Child SCM connection is: " + project1.getScm().getConnection() );
-        System.out.println();
-        System.out.println( "Parent SCM developer connection is: "
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "\n\n" );
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Parent SCM URL is: " + project0.getScm().getUrl() );
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Child SCM URL is: " + project1.getScm().getUrl() );
+        System.out.println // TODO: Consider using a logging framework like SLF4J();
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Parent SCM connection is: " + project0.getScm().getConnection() );
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Child SCM connection is: " + project1.getScm().getConnection() );
+        System.out.println // TODO: Consider using a logging framework like SLF4J();
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Parent SCM developer connection is: "
                             + project0.getScm().getDeveloperConnection() );
-        System.out.println( "Child SCM developer connection is: "
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Child SCM developer connection is: "
                             + project1.getScm().getDeveloperConnection() );
 
         assertEquals( project1.getScm().getUrl(), project0.getScm().getUrl() + "/modules/p1" );
@@ -87,10 +87,10 @@ public class ProjectInheritanceTest
         // load the child project, which inherits from p0...
         MavenProject project1 = getProject( pom1 );
 
-        System.out.println( "\n\n" );
-        System.out.println( "Child SCM URL is: " + project1.getScm().getUrl() );
-        System.out.println( "Child SCM connection is: " + project1.getScm().getConnection() );
-        System.out.println( "Child SCM developer connection is: "
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "\n\n" );
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Child SCM URL is: " + project1.getScm().getUrl() );
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Child SCM connection is: " + project1.getScm().getConnection() );
+        System.out.println // TODO: Consider using a logging framework like SLF4J( "Child SCM developer connection is: "
                             + project1.getScm().getDeveloperConnection() );
 
         assertEquals( "http://host/viewer?path=/p0/modules/p1", project1.getScm().getUrl() );
@@ -111,10 +111,10 @@ public class ProjectInheritanceTest
 //
 //        MavenProject project1 = getProjectBuilder().buildFromRepository( artifact, Collections.EMPTY_LIST, localArtifactRepo );
 //
-//        System.out.println( "\n\n" );
-//        System.out.println( "Child SCM URL is: " + project1.getScm().getUrl() );
-//        System.out.println( "Child SCM connection is: " + project1.getScm().getConnection() );
-//        System.out.println( "Child SCM developer connection is: "
+//        System.out.println // TODO: Consider using a logging framework like SLF4J( "\n\n" );
+//        System.out.println // TODO: Consider using a logging framework like SLF4J( "Child SCM URL is: " + project1.getScm().getUrl() );
+//        System.out.println // TODO: Consider using a logging framework like SLF4J( "Child SCM connection is: " + project1.getScm().getConnection() );
+//        System.out.println // TODO: Consider using a logging framework like SLF4J( "Child SCM developer connection is: "
 //                            + project1.getScm().getDeveloperConnection() );
 //
 //        assertEquals( project1.getScm().getUrl(), "http://host/viewer?path=/p0/modules/p1" );

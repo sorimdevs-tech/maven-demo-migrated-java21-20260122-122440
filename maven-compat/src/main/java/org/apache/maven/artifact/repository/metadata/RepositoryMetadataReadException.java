@@ -23,7 +23,7 @@ package org.apache.maven.artifact.repository.metadata;
  * Problem storing the repository metadata in the local repository.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: RepositoryMetadataReadException.java 592256 2007-11-06 03:53:41Z jvanzyl $
+ * @version $Id$
  */
 public class RepositoryMetadataReadException
     extends Exception

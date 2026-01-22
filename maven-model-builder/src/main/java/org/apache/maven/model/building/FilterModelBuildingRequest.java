@@ -49,8 +49,8 @@ class FilterModelBuildingRequest
         return request.getPomFile();
     }
 
-    public FilterModelBuildingRequest setPomFile( File pomFile )
-    {
+    public FilterModelBuildingRequest setPomFile( File pomFile ) {
+        Objects.requireNonNull(pomFile, "pomFile cannot be null");
         request.setPomFile( pomFile );
 
         return this;
@@ -61,8 +61,8 @@ class FilterModelBuildingRequest
         return request.getModelSource();
     }
 
-    public FilterModelBuildingRequest setModelSource( ModelSource modelSource )
-    {
+    public FilterModelBuildingRequest setModelSource( ModelSource modelSource ) {
+        Objects.requireNonNull(modelSource, "modelSource cannot be null");
         request.setModelSource( modelSource );
 
         return this;
@@ -121,8 +121,8 @@ class FilterModelBuildingRequest
         return request.getProfiles();
     }
 
-    public FilterModelBuildingRequest setProfiles( List<Profile> profiles )
-    {
+    public FilterModelBuildingRequest setProfiles( List<Profile> profiles ) {
+        Objects.requireNonNull(profiles, "profiles cannot be null");
         request.setProfiles( profiles );
 
         return this;
@@ -133,8 +133,8 @@ class FilterModelBuildingRequest
         return request.getActiveProfileIds();
     }
 
-    public FilterModelBuildingRequest setActiveProfileIds( List<String> activeProfileIds )
-    {
+    public FilterModelBuildingRequest setActiveProfileIds( List<String> activeProfileIds ) {
+        Objects.requireNonNull(activeProfileIds, "activeProfileIds cannot be null");
         request.setActiveProfileIds( activeProfileIds );
 
         return this;
@@ -145,8 +145,8 @@ class FilterModelBuildingRequest
         return request.getInactiveProfileIds();
     }
 
-    public FilterModelBuildingRequest setInactiveProfileIds( List<String> inactiveProfileIds )
-    {
+    public FilterModelBuildingRequest setInactiveProfileIds( List<String> inactiveProfileIds ) {
+        Objects.requireNonNull(inactiveProfileIds, "inactiveProfileIds cannot be null");
         request.setInactiveProfileIds( inactiveProfileIds );
 
         return this;
@@ -157,8 +157,8 @@ class FilterModelBuildingRequest
         return request.getSystemProperties();
     }
 
-    public FilterModelBuildingRequest setSystemProperties( Properties systemProperties )
-    {
+    public FilterModelBuildingRequest setSystemProperties( Properties systemProperties ) {
+        Objects.requireNonNull(systemProperties, "systemProperties cannot be null");
         request.setSystemProperties( systemProperties );
 
         return this;
@@ -169,8 +169,8 @@ class FilterModelBuildingRequest
         return request.getUserProperties();
     }
 
-    public FilterModelBuildingRequest setUserProperties( Properties userProperties )
-    {
+    public FilterModelBuildingRequest setUserProperties( Properties userProperties ) {
+        Objects.requireNonNull(userProperties, "userProperties cannot be null");
         request.setUserProperties( userProperties );
 
         return this;
@@ -181,8 +181,8 @@ class FilterModelBuildingRequest
         return request.getBuildStartTime();
     }
 
-    public ModelBuildingRequest setBuildStartTime( Date buildStartTime )
-    {
+    public ModelBuildingRequest setBuildStartTime( Date buildStartTime ) {
+        Objects.requireNonNull(buildStartTime, "buildStartTime cannot be null");
         request.setBuildStartTime( buildStartTime );
 
         return this;
@@ -193,8 +193,8 @@ class FilterModelBuildingRequest
         return request.getModelResolver();
     }
 
-    public FilterModelBuildingRequest setModelResolver( ModelResolver modelResolver )
-    {
+    public FilterModelBuildingRequest setModelResolver( ModelResolver modelResolver ) {
+        Objects.requireNonNull(modelResolver, "modelResolver cannot be null");
         request.setModelResolver( modelResolver );
 
         return this;
@@ -205,8 +205,8 @@ class FilterModelBuildingRequest
         return request.getModelBuildingListener();
     }
 
-    public ModelBuildingRequest setModelBuildingListener( ModelBuildingListener modelBuildingListener )
-    {
+    public ModelBuildingRequest setModelBuildingListener( ModelBuildingListener modelBuildingListener ) {
+        Objects.requireNonNull(modelBuildingListener, "modelBuildingListener cannot be null");
         request.setModelBuildingListener( modelBuildingListener );
 
         return this;
@@ -217,8 +217,8 @@ class FilterModelBuildingRequest
         return request.getModelCache();
     }
 
-    public FilterModelBuildingRequest setModelCache( ModelCache modelCache )
-    {
+    public FilterModelBuildingRequest setModelCache( ModelCache modelCache ) {
+        Objects.requireNonNull(modelCache, "modelCache cannot be null");
         request.setModelCache( modelCache );
 
         return this;

@@ -40,8 +40,10 @@ public class MavenSettingsMerger
      * @param recessive
      * @param recessiveSourceLevel
      */
-    public void merge( Settings dominant, Settings recessive, String recessiveSourceLevel )
-    {
+    public void merge( Settings dominant, Settings recessive, String recessiveSourceLevel ) {
+        Objects.requireNonNull(recessiveSourceLevel, "recessiveSourceLevel cannot be null");
+        Objects.requireNonNull(recessive, "recessive cannot be null");
+        Objects.requireNonNull(dominant, "dominant cannot be null");
         if ( dominant == null || recessive == null )
         {
             return;

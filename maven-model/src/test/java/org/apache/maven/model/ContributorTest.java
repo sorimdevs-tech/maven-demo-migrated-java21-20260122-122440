@@ -25,7 +25,7 @@ import junit.framework.TestCase;
  * Tests {@code Contributor}.
  * 
  * @author Benjamin Bentmann
- * @version $Id: ContributorTest.java 793319 2009-07-12 10:38:22Z bentmann $
+ * @version $Id$
  */
 public class ContributorTest
     extends TestCase

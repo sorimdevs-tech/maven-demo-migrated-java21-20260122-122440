@@ -25,7 +25,7 @@ import org.apache.maven.artifact.Artifact;
  * Common elements of artifact metadata.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: AbstractArtifactMetadata.java 829934 2009-10-26 20:16:00Z bentmann $
+ * @version $Id$
  */
 public abstract class AbstractArtifactMetadata
     implements ArtifactMetadata

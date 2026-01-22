@@ -31,7 +31,7 @@ class MetadataUtils
     {
         if ( src == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
         return src.clone();
     }

@@ -55,8 +55,11 @@ public class SimpleProblemCollector
         return fatals;
     }
 
-    public void add( Severity severity, String message, InputLocation location, Exception cause )
-    {
+    public void add( Severity severity, String message, InputLocation location, Exception cause ) {
+        Objects.requireNonNull(cause, "cause cannot be null");
+        Objects.requireNonNull(location, "location cannot be null");
+        Objects.requireNonNull(message, "message cannot be null");
+        Objects.requireNonNull(severity, "severity cannot be null");
         switch ( severity )
         {
             case FATAL:

@@ -55,8 +55,8 @@ public class DefaultProfileActivationContext
      * @param activeProfileIds The identifiers of those profiles to activate, may be {@code null}.
      * @return This context, never {@code null}.
      */
-    public DefaultProfileActivationContext setActiveProfileIds( List<String> activeProfileIds )
-    {
+    public DefaultProfileActivationContext setActiveProfileIds( List<String> activeProfileIds ) {
+        Objects.requireNonNull(activeProfileIds, "activeProfileIds cannot be null");
         if ( activeProfileIds != null )
         {
             this.activeProfileIds = Collections.unmodifiableList( activeProfileIds );
@@ -80,8 +80,8 @@ public class DefaultProfileActivationContext
      * @param inactiveProfileIds The identifiers of those profiles to deactivate, may be {@code null}.
      * @return This context, never {@code null}.
      */
-    public DefaultProfileActivationContext setInactiveProfileIds( List<String> inactiveProfileIds )
-    {
+    public DefaultProfileActivationContext setInactiveProfileIds( List<String> inactiveProfileIds ) {
+        Objects.requireNonNull(inactiveProfileIds, "inactiveProfileIds cannot be null");
         if ( inactiveProfileIds != null )
         {
             this.inactiveProfileIds = Collections.unmodifiableList( inactiveProfileIds );
@@ -107,8 +107,8 @@ public class DefaultProfileActivationContext
      * @return This context, never {@code null}.
      */
     @SuppressWarnings( "unchecked" )
-    public DefaultProfileActivationContext setSystemProperties( Properties systemProperties )
-    {
+    public DefaultProfileActivationContext setSystemProperties( Properties systemProperties ) {
+        Objects.requireNonNull(systemProperties, "systemProperties cannot be null");
         if ( systemProperties != null )
         {
             this.systemProperties = Collections.unmodifiableMap( (Map) systemProperties );
@@ -156,8 +156,8 @@ public class DefaultProfileActivationContext
      * @return This context, never {@code null}.
      */
     @SuppressWarnings( "unchecked" )
-    public DefaultProfileActivationContext setUserProperties( Properties userProperties )
-    {
+    public DefaultProfileActivationContext setUserProperties( Properties userProperties ) {
+        Objects.requireNonNull(userProperties, "userProperties cannot be null");
         if ( userProperties != null )
         {
             this.userProperties = Collections.unmodifiableMap( (Map) userProperties );
@@ -204,8 +204,8 @@ public class DefaultProfileActivationContext
      *            happens in the context of metadata retrieval rather than project building.
      * @return This context, never {@code null}.
      */
-    public DefaultProfileActivationContext setProjectDirectory( File projectDirectory )
-    {
+    public DefaultProfileActivationContext setProjectDirectory( File projectDirectory ) {
+        Objects.requireNonNull(projectDirectory, "projectDirectory cannot be null");
         this.projectDirectory = projectDirectory;
 
         return this;

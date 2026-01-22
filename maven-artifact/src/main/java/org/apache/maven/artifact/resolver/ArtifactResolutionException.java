@@ -26,7 +26,7 @@ import org.apache.maven.artifact.repository.ArtifactRepository;
 
 /**
  * @author Jason van Zyl
- * @version $Id: ArtifactResolutionException.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 public class ArtifactResolutionException
     extends AbstractArtifactResolutionException

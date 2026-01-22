@@ -25,7 +25,7 @@ import org.apache.maven.artifact.Artifact;
  * Filter to only retain objects in the given artifactScope or better.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: AbstractScopeArtifactFilter.java 829934 2009-10-26 20:16:00Z bentmann $
+ * @version $Id$
  */
 abstract class AbstractScopeArtifactFilter
     implements ArtifactFilter
@@ -77,8 +77,8 @@ abstract class AbstractScopeArtifactFilter
         }
     }
 
-    public boolean include( Artifact artifact )
-    {
+    public boolean include( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         if ( Artifact.SCOPE_COMPILE.equals( artifact.getScope() ) )
         {
             return compileScope;

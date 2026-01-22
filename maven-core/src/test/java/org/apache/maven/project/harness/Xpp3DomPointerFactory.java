@@ -30,7 +30,7 @@ import org.codehaus.plexus.util.xml.Xpp3Dom;
  * A node pointer factory for JXPath to support <code>Xpp3Dom</code>.
  * 
  * @author Benjamin Bentmann
- * @version $Id: Xpp3DomPointerFactory.java 737056 2009-01-23 15:35:43Z bentmann $
+ * @version $Id$
  */
 public class Xpp3DomPointerFactory
     implements NodePointerFactory
@@ -41,13 +41,16 @@ public class Xpp3DomPointerFactory
         return 200;
     }
 
-    public NodePointer createNodePointer( QName name, Object object, Locale locale )
-    {
+    public NodePointer createNodePointer( NodePointer parent, QName name, Object object ) {
+        Objects.requireNonNull(parent, "parent cannot be null");
+        Objects.requireNonNull(locale, "locale cannot be null");
+        Objects.requireNonNull(object, "object cannot be null");
+        Objects.requireNonNull(name, "name cannot be null");
         if ( object instanceof Xpp3Dom )
         {
             return new Xpp3DomNodePointer( (Xpp3Dom) object );
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public NodePointer createNodePointer( NodePointer parent, QName name, Object object )
@@ -56,7 +59,7 @@ public class Xpp3DomPointerFactory
         {
             return new Xpp3DomNodePointer( parent, (Xpp3Dom) object );
         }
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

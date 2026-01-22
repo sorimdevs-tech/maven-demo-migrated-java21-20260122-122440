@@ -30,7 +30,7 @@ import org.codehaus.plexus.component.annotations.Requirement;
 
 /**
  * @author Jason van Zyl
- * @version $Id: DefaultArtifactHandlerManager.java 990345 2010-08-28 11:29:44Z bentmann $
+ * @version $Id$
  */
 @Component( role = ArtifactHandlerManager.class )
 public class DefaultArtifactHandlerManager
@@ -42,8 +42,8 @@ public class DefaultArtifactHandlerManager
 
     private Map<String, ArtifactHandler> unmanagedHandlers = new ConcurrentHashMap<String, ArtifactHandler>();
 
-    public ArtifactHandler getArtifactHandler( String type )
-    {
+    public ArtifactHandler getArtifactHandler( String type ) {
+        Objects.requireNonNull(type, "type cannot be null");
         ArtifactHandler handler = unmanagedHandlers.get( type );
 
         if ( handler == null )
@@ -59,8 +59,8 @@ public class DefaultArtifactHandlerManager
         return handler;
     }
 
-    public void addHandlers( Map<String, ArtifactHandler> handlers )
-    {
+    public void addHandlers( Map<String, ArtifactHandler> handlers ) {
+        Objects.requireNonNull(handlers, "handlers cannot be null");
         // legacy support for maven-gpg-plugin:1.0
         unmanagedHandlers.putAll( handlers );
     }

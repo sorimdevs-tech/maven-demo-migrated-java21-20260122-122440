@@ -54,8 +54,9 @@ public class ConcurrentBuildLogger
 
     List<BuildLogItem> items = Collections.synchronizedList( new ArrayList<BuildLogItem>() );
 
-    public BuildLogItem createBuildLogItem( MavenProject project, ExecutionPlanItem current )
-    {
+    public BuildLogItem createBuildLogItem( MavenProject project, ExecutionPlanItem current ) {
+        Objects.requireNonNull(current, "current cannot be null");
+        Objects.requireNonNull(project, "project cannot be null");
         threadMap.put( project, Thread.currentThread() );
         BuildLogItem result = new BuildLogItem( project, current );
         items.add( result );

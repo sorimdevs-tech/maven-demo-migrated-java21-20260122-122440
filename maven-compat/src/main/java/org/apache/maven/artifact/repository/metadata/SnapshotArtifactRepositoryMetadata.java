@@ -26,7 +26,7 @@ import org.apache.maven.artifact.repository.ArtifactRepository;
  * Metadata for the artifact version directory of the repository.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: SnapshotArtifactRepositoryMetadata.java 932128 2010-04-08 21:29:56Z bentmann $
+ * @version $Id$
  * @todo split instantiation (versioning, plugin mappings) from definition
  */
 public class SnapshotArtifactRepositoryMetadata
@@ -92,8 +92,8 @@ public class SnapshotArtifactRepositoryMetadata
         return artifact.getRepository();
     }
 
-    public void setRepository( ArtifactRepository remoteRepository )
-    {
+    public void setRepository( ArtifactRepository remoteRepository ) {
+        Objects.requireNonNull(remoteRepository, "remoteRepository cannot be null");
         artifact.setRepository( remoteRepository );
     }
 }

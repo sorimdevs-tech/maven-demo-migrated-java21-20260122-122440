@@ -25,7 +25,7 @@ import junit.framework.TestCase;
  * Tests {@code License}.
  * 
  * @author Benjamin Bentmann
- * @version $Id: LicenseTest.java 793319 2009-07-12 10:38:22Z bentmann $
+ * @version $Id$
  */
 public class LicenseTest
     extends TestCase

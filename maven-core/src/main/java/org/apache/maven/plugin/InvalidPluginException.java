@@ -26,7 +26,7 @@ import org.apache.maven.project.artifact.InvalidDependencyVersionException;
  * Thrown when a plugin is not internally consistent.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: InvalidPluginException.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 public class InvalidPluginException
     extends Exception

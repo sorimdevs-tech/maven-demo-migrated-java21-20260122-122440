@@ -121,8 +121,8 @@ public class BuilderCommon
     }
 
     public void handleBuildError( final ReactorContext buildContext, final MavenSession rootSession,
-                                  final MavenProject mavenProject, Exception e, final long buildStartTime )
-    {
+                                  final MavenProject mavenProject, Exception e, final long buildStartTime ) {
+        Objects.requireNonNull(e, "e cannot be null");
         if ( e instanceof RuntimeException )
         {
             e = new InternalErrorException( "Internal error: " + e, e );

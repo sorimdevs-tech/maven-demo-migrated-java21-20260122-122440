@@ -67,7 +67,7 @@ class SettingsAdapter
             return request.getLocalRepositoryPath().getAbsolutePath();
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     @Override

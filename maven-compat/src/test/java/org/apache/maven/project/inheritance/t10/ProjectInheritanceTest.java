@@ -37,7 +37,7 @@ import org.apache.maven.project.inheritance.AbstractProjectInheritanceTestCase;
  *    they do not explicitly state a scope.
  *
  * @author <a href="mailto:pschneider@gmail.com">Patrick Schneider</a>
- * @version $Id: ProjectInheritanceTest.java 948687 2010-05-27 06:37:07Z bentmann $
+ * @version $Id$
  */
 public class ProjectInheritanceTest
     extends AbstractProjectInheritanceTestCase
@@ -67,7 +67,7 @@ public class ProjectInheritanceTest
         MavenProject project1 = getProjectWithDependencies( pom1 );
 
         assertEquals( pom0Basedir, project1.getParent().getBasedir() );
-        System.out.println("Project " + project1.getId() + " " + project1);
+        System.out.println // TODO: Consider using a logging framework like SLF4J("Project " + project1.getId() + " " + project1);
         Map map = project1.getArtifactMap();
         assertNotNull("No artifacts", map);
         assertTrue("No Artifacts", map.size() > 0);
@@ -82,7 +82,7 @@ public class ProjectInheritanceTest
         assertNotNull( c );
 
         // inherited from depMgmt
-        System.out.println(a.getScope());
+        System.out.println // TODO: Consider using a logging framework like SLF4J(a.getScope());
         assertTrue("Incorrect scope for " + a.getDependencyConflictId(), a.getScope().equals("test"));
 
         // transitive dep, overridden b depMgmt

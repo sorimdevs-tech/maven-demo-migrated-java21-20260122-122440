@@ -63,8 +63,8 @@ class LocalSnapshotMetadataGenerator
         return Collections.emptyList();
     }
 
-    public Artifact transformArtifact( Artifact artifact )
-    {
+    public Artifact transformArtifact( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         return artifact;
     }
 

@@ -31,7 +31,7 @@ import org.apache.maven.project.inheritance.AbstractProjectInheritanceTestCase;
  * A test which demonstrates maven's dependency management
  *
  * @author <a href="rgoers@apache.org">Ralph Goers</a>
- * @version $Id: ProjectInheritanceTest.java 948687 2010-05-27 06:37:07Z bentmann $
+ * @version $Id$
  */
 public class ProjectInheritanceTest
     extends AbstractProjectInheritanceTestCase
@@ -71,7 +71,7 @@ public class ProjectInheritanceTest
         while ( iter.hasNext() )
         {
             Artifact artifact = (Artifact) iter.next();
-            System.out.println( "Artifact: " + artifact.getDependencyConflictId() + " " + artifact.getVersion()
+            System.out.println // TODO: Consider using a logging framework like SLF4J( "Artifact: " + artifact.getDependencyConflictId() + " " + artifact.getVersion()
               + " Optional=" + ( artifact.isOptional() ? "true" : "false" ) );
             assertTrue( "Incorrect version for " + artifact.getDependencyConflictId(),
                         artifact.getVersion().equals( "1.0" ) );

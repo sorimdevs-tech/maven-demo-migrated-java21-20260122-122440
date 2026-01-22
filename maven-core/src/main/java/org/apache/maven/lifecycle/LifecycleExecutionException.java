@@ -24,7 +24,7 @@ import org.apache.maven.project.MavenProject;
 
 /**
  * @author <a href="mailto:jason@maven.org">Jason van Zyl</a>
- * @version $Id: LifecycleExecutionException.java 935748 2010-04-19 21:14:33Z bentmann $
+ * @version $Id$
  */
 public class LifecycleExecutionException
     extends Exception

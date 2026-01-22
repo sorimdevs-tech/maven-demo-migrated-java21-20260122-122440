@@ -179,7 +179,7 @@ public final class SettingsUtils
     {
         if ( settings == null )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         Settings clone = new Settings();

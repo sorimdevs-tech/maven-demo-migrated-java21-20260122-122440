@@ -83,8 +83,8 @@ class DefaultModelBuildingListener
     }
 
     @Override
-    public void buildExtensionsAssembled( ModelBuildingEvent event )
-    {
+    public void buildExtensionsAssembled( ModelBuildingEvent event ) {
+        Objects.requireNonNull(event, "event cannot be null");
         Model model = event.getModel();
 
         try

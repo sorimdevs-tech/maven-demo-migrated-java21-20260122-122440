@@ -27,7 +27,7 @@ import org.codehaus.plexus.component.annotations.Component;
  * 
  * @author <a href="mailto:carlos@apache.org">Carlos Sanchez</a>
  * @author <a href="mailto:jason@maven.org">Jason van Zyl</a>
- * @version $Id: WagonB.java 789077 2009-06-28 09:39:49Z jvanzyl $
+ * @version $Id$
  */
 @Component(role=Wagon.class,hint="b")
 public class WagonB

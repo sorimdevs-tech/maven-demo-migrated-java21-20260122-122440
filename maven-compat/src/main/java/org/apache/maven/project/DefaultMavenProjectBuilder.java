@@ -46,7 +46,7 @@ import org.codehaus.plexus.component.annotations.Component;
 import org.codehaus.plexus.component.annotations.Requirement;
 
 /**
- * @version $Id: DefaultMavenProjectBuilder.java 995585 2010-09-09 21:52:50Z bentmann $
+ * @version $Id$
  */
 @Component( role = MavenProjectBuilder.class )
 @Deprecated

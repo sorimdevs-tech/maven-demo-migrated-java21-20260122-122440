@@ -13,7 +13,7 @@ import org.codehaus.plexus.logging.Logger;
  *
  * @author <a href="mailto:oleg@codehaus.org">Oleg Gusakov</a>
  * 
- * @version $Id: DefaultGraphConflictResolverTest.java 789077 2009-06-28 09:39:49Z jvanzyl $
+ * @version $Id$
  */
 
 public class DefaultGraphConflictResolverTest

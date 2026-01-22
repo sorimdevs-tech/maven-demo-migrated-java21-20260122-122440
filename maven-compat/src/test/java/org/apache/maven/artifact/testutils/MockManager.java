@@ -30,8 +30,8 @@ public class MockManager
     
     private List mockControls = new ArrayList();
     
-    public void add( MockControl control )
-    {
+    public void add( MockControl control ) {
+        Objects.requireNonNull(control, "control cannot be null");
         mockControls.add( control );
     }
     

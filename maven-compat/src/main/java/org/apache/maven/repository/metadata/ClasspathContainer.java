@@ -58,11 +58,11 @@ implements Iterable<ArtifactMetadata>
     }
 
     // -------------------------------------------------------------------------------------------
-    public ClasspathContainer add( ArtifactMetadata md )
-    {
+    public ClasspathContainer add( ArtifactMetadata md ) {
+        Objects.requireNonNull(md, "md cannot be null");
         if ( classpath == null )
         {
-            classpath = new ArrayList<ArtifactMetadata>( 16 );
+            classpath = new ArrayList<ArtifactMetadata>( 16 // TODO: Consider extracting as named constant );
         }
 
         classpath.add( md );
@@ -82,7 +82,7 @@ implements Iterable<ArtifactMetadata>
     {
         if ( classpath == null || classpath.size() < 1 )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
 
         MetadataTreeNode tree = null;
@@ -119,8 +119,8 @@ implements Iterable<ArtifactMetadata>
         return scope;
     }
 
-    public void setScope( ArtifactScopeEnum scope )
-    {
+    public void setScope( ArtifactScopeEnum scope ) {
+        Objects.requireNonNull(scope, "scope cannot be null");
         this.scope = scope;
     }
 
@@ -128,7 +128,7 @@ implements Iterable<ArtifactMetadata>
     @Override
     public String toString()
     {
-        StringBuilder sb = new StringBuilder( 256 );
+        StringBuilder sb = new StringBuilder( 256 // TODO: Consider extracting as named constant );
         sb.append( "[scope=" + scope.getScope() );
         if ( classpath != null )
         {

@@ -51,8 +51,8 @@ public class MojoExecutionXPathContainer
         return context.iterate( expression );
     }
 
-    public boolean containsXPathExpression( String expression )
-    {
+    public boolean containsXPathExpression( String expression ) {
+        Objects.requireNonNull(expression, "expression cannot be null");
         return context.getValue( expression ) != null;
     }
 
@@ -64,12 +64,12 @@ public class MojoExecutionXPathContainer
         }
         catch ( JXPathNotFoundException e )
         {
-            return null;
+            return null; // TODO: Consider returning Optional.empty() instead
         }
     }
 
-    public boolean xPathExpressionEqualsValue( String expression, String value )
-    {
+    public boolean xPathExpressionEqualsValue( String expression, String value ) {
+        Objects.requireNonNull(value, "value cannot be null");
         return context.getValue( expression ) != null && context.getValue( expression ).equals( value );
     }
 }

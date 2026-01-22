@@ -34,23 +34,25 @@ public class BuildPluginManagerStub
     implements BuildPluginManager
 {
 
-    public PluginDescriptor loadPlugin( Plugin plugin, List<RemoteRepository> repositories, RepositorySystemSession session )
-    {
-        return null;
+    public PluginDescriptor loadPlugin( Plugin plugin, List<RemoteRepository> repositories, RepositorySystemSession session ) {
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(repositories, "repositories cannot be null");
+        Objects.requireNonNull(plugin, "plugin cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
     public MojoDescriptor getMojoDescriptor( Plugin plugin, String goal, List<RemoteRepository> repositories,
-                                             RepositorySystemSession session )
-    {
+                                             RepositorySystemSession session ) {
+        Objects.requireNonNull(goal, "goal cannot be null");
         return MojoExecutorStub.createMojoDescriptor( plugin.getKey() );
     }
 
-    public ClassRealm getPluginRealm( MavenSession session, PluginDescriptor pluginDescriptor )
-    {
-        return null;
+    public ClassRealm getPluginRealm( MavenSession session, PluginDescriptor pluginDescriptor ) {
+        Objects.requireNonNull(pluginDescriptor, "pluginDescriptor cannot be null");
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
-    public void executeMojo( MavenSession session, MojoExecution execution )
-    {
+    public void executeMojo( MavenSession session, MojoExecution execution ) {
+        Objects.requireNonNull(execution, "execution cannot be null");
     }
 }

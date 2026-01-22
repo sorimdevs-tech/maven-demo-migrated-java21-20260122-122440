@@ -52,8 +52,8 @@ public class MetadataResolution
         return metadataRepositories;
     }
 
-    public void setMetadataRepositories( Collection<ArtifactRepository> metadataRepositories )
-    {
+    public void setMetadataRepositories( Collection<ArtifactRepository> metadataRepositories ) {
+        Objects.requireNonNull(metadataRepositories, "metadataRepositories cannot be null");
         this.metadataRepositories = metadataRepositories;
     }
     //-------------------------------------------------------------------
@@ -62,8 +62,8 @@ public class MetadataResolution
         return artifactMetadata;
     }
 
-    public void setArtifactMetadata(ArtifactMetadata artifactMetadata)
-    {
+    public void setArtifactMetadata(ArtifactMetadata artifactMetadata) {
+        Objects.requireNonNull(artifactMetadata, "artifactMetadata cannot be null");
         this.artifactMetadata = artifactMetadata;
     }
     //-------------------------------------------------------------------

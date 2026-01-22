@@ -37,8 +37,8 @@ public class UserLocalArtifactRepository
     }
     
     @Override
-    public Artifact find( Artifact artifact )
-    {
+    public Artifact find( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         File artifactFile = new File( localRepository.getBasedir(), pathOf( artifact ) );
         
         // We need to set the file here or the resolver will fail with an NPE, not fully equipped to deal
@@ -55,8 +55,9 @@ public class UserLocalArtifactRepository
     }
     
     @Override
-    public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository )
-    {
+    public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository ) {
+        Objects.requireNonNull(repository, "repository cannot be null");
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         return localRepository.pathOfLocalRepositoryMetadata( metadata, repository );
     }
     

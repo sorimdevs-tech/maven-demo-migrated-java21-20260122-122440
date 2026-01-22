@@ -25,7 +25,7 @@ import org.apache.maven.model.Plugin;
  * Exception occurring trying to resolve a plugin.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: PluginResolutionException.java 988749 2010-08-24 22:46:07Z bentmann $
+ * @version $Id$
  */
 public class PluginResolutionException
     extends Exception

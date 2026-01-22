@@ -29,7 +29,7 @@ import java.util.List;
 
 /**
  *
- * @version $Id: PathTranslatingPostProcessor.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 class PathTranslatingPostProcessor
     implements InterpolationPostProcessor
@@ -49,8 +49,9 @@ class PathTranslatingPostProcessor
         this.pathTranslator = pathTranslator;
     }
 
-    public Object execute( String expression, Object value )
-    {
+    public Object execute( String expression, Object value ) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(expression, "expression cannot be null");
         if ( value != null )
         {
             expression = ValueSourceUtils.trimPrefix( expression, expressionPrefixes, true );
@@ -61,7 +62,7 @@ class PathTranslatingPostProcessor
             }
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

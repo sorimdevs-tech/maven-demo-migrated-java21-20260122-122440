@@ -49,7 +49,7 @@ public class MavenTest
         if ( result.hasExceptions() )
         {
             ExceptionSummary es = exceptionHandler.handleException( result.getExceptions().get( 0 ) );
-            System.out.println( es.getMessage() );
+            System.out.println // TODO: Consider using a logging framework like SLF4J( es.getMessage() );
             es.getException().printStackTrace();
             fail( "Maven did not execute correctly." );
         }

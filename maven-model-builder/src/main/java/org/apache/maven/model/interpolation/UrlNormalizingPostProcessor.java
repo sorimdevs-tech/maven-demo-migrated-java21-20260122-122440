@@ -55,14 +55,15 @@ class UrlNormalizingPostProcessor
         this.normalizer = normalizer;
     }
 
-    public Object execute( String expression, Object value )
-    {
+    public Object execute( String expression, Object value ) {
+        Objects.requireNonNull(value, "value cannot be null");
+        Objects.requireNonNull(expression, "expression cannot be null");
         if ( value != null && urlExpressions.contains( expression ) )
         {
             return normalizer.normalize( value.toString() );
         }
 
-        return null;
+        return null; // TODO: Consider returning Optional.empty() instead
     }
 
 }

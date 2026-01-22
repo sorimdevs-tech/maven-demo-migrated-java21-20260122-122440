@@ -26,7 +26,7 @@ import org.codehaus.plexus.component.composition.CycleDetectedInComponentGraphEx
  * Exception occurring trying to resolve a plugin.
  *
  * @author <a href="mailto:brett@apache.org">Brett Porter</a>
- * @version $Id: CycleDetectedInPluginGraphException.java 776412 2009-05-19 18:53:07Z jvanzyl $
+ * @version $Id$
  */
 public class CycleDetectedInPluginGraphException
     extends Exception

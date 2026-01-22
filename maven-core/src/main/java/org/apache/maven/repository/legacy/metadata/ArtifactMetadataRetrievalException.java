@@ -25,7 +25,7 @@ import org.apache.maven.artifact.Artifact;
  * Error while retrieving repository metadata from the repository.
  *
  * @author <a href="mailto:jason@maven.org">Jason van Zyl</a>
- * @version $Id: ArtifactMetadataRetrievalException.java 829934 2009-10-26 20:16:00Z bentmann $
+ * @version $Id$
  */
 public class ArtifactMetadataRetrievalException
     extends Exception 

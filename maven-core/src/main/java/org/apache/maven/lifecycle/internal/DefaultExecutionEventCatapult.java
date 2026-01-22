@@ -37,8 +37,10 @@ public class DefaultExecutionEventCatapult
     implements ExecutionEventCatapult
 {
 
-    public void fire( ExecutionEvent.Type eventType, MavenSession session, MojoExecution mojoExecution )
-    {
+    public void fire( ExecutionEvent.Type eventType, MavenSession session, MojoExecution mojoExecution ) {
+        Objects.requireNonNull(mojoExecution, "mojoExecution cannot be null");
+        Objects.requireNonNull(session, "session cannot be null");
+        Objects.requireNonNull(eventType, "eventType cannot be null");
         ExecutionListener listener = session.getRequest().getExecutionListener();
 
         if ( listener != null )

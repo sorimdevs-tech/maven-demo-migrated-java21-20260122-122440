@@ -42,8 +42,8 @@ public class DefaultMavenExecutionResult
 
     private Map<MavenProject, BuildSummary> buildSummaries;
 
-    public MavenExecutionResult setProject( MavenProject project )
-    {
+    public MavenExecutionResult setProject( MavenProject project ) {
+        Objects.requireNonNull(project, "project cannot be null");
         this.project = project;
 
         return this;
@@ -54,8 +54,8 @@ public class DefaultMavenExecutionResult
         return project;
     }
 
-    public MavenExecutionResult setTopologicallySortedProjects( List<MavenProject> topologicallySortedProjects )
-    {
+    public MavenExecutionResult setTopologicallySortedProjects( List<MavenProject> topologicallySortedProjects ) {
+        Objects.requireNonNull(topologicallySortedProjects, "topologicallySortedProjects cannot be null");
         this.topologicallySortedProjects = topologicallySortedProjects;
 
         return this;
@@ -71,8 +71,8 @@ public class DefaultMavenExecutionResult
         return dependencyResolutionResult;
     }
 
-    public MavenExecutionResult setDependencyResolutionResult( DependencyResolutionResult dependencyResolutionResult )
-    {
+    public MavenExecutionResult setDependencyResolutionResult( DependencyResolutionResult dependencyResolutionResult ) {
+        Objects.requireNonNull(dependencyResolutionResult, "dependencyResolutionResult cannot be null");
         this.dependencyResolutionResult = dependencyResolutionResult;
 
         return this;
@@ -105,8 +105,8 @@ public class DefaultMavenExecutionResult
         return ( buildSummaries != null ) ? buildSummaries.get( project ) : null;
     }
 
-    public void addBuildSummary( BuildSummary summary )
-    {
+    public void addBuildSummary( BuildSummary summary ) {
+        Objects.requireNonNull(summary, "summary cannot be null");
         if ( buildSummaries == null )
         {
             buildSummaries = new IdentityHashMap<MavenProject, BuildSummary>();

@@ -43,8 +43,8 @@ public class BasedirBeanConfigurationPathTranslator
         this.basedir = basedir;
     }
 
-    public File translatePath( File path )
-    {
+    public File translatePath( File path ) {
+        Objects.requireNonNull(path, "path cannot be null");
         File result = path;
 
         if ( path != null && basedir != null )

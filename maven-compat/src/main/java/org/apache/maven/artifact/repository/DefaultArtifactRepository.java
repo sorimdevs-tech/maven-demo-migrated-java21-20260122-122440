@@ -34,7 +34,7 @@ import org.apache.maven.wagon.repository.Repository;
  * transfered.
  *
  * @author <a href="michal.maczka@dimatics.com">Michal Maczka </a>
- * @version $Id: DefaultArtifactRepository.java 958295 2010-06-26 23:16:18Z hboutemy $
+ * @version $Id$
  */
 @Deprecated
 public class DefaultArtifactRepository
@@ -112,23 +112,24 @@ public class DefaultArtifactRepository
         this.releases = releases;
     }
 
-    public String pathOf( Artifact artifact )
-    {
+    public String pathOf( Artifact artifact ) {
+        Objects.requireNonNull(artifact, "artifact cannot be null");
         return layout.pathOf( artifact );
     }
 
-    public String pathOfRemoteRepositoryMetadata( ArtifactMetadata artifactMetadata )
-    {
+    public String pathOfRemoteRepositoryMetadata( ArtifactMetadata artifactMetadata ) {
+        Objects.requireNonNull(artifactMetadata, "artifactMetadata cannot be null");
         return layout.pathOfRemoteRepositoryMetadata( artifactMetadata );
     }
 
-    public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository )
-    {
+    public String pathOfLocalRepositoryMetadata( ArtifactMetadata metadata, ArtifactRepository repository ) {
+        Objects.requireNonNull(repository, "repository cannot be null");
+        Objects.requireNonNull(metadata, "metadata cannot be null");
         return layout.pathOfLocalRepositoryMetadata( metadata, repository );
     }
 
-    public void setLayout( ArtifactRepositoryLayout layout )
-    {
+    public void setLayout( ArtifactRepositoryLayout layout ) {
+        Objects.requireNonNull(layout, "layout cannot be null");
         this.layout = layout;
     }
 
@@ -226,8 +227,8 @@ public class DefaultArtifactRepository
         return authentication;
     }
 
-    public void setAuthentication( Authentication authentication )
-    {
+    public void setAuthentication( Authentication authentication ) {
+        Objects.requireNonNull(authentication, "authentication cannot be null");
         this.authentication = authentication;
     }
 
@@ -236,8 +237,8 @@ public class DefaultArtifactRepository
         return proxy;
     }
 
-    public void setProxy( Proxy proxy )
-    {
+    public void setProxy( Proxy proxy ) {
+        Objects.requireNonNull(proxy, "proxy cannot be null");
         this.proxy = proxy;
     }
 
